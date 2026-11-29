@@ -71,8 +71,8 @@ Een groen "Probeer mij!"-label wijst de eerstvolgende tegenstander aan die hij n
 | 25 | Loek | 25 | 8½ | 247% |
 | 26 | Vienna | 26 | 8½ | 258% |
 | 27 | Oma Hilde | 27 | 9 | 268% |
-| 28 | Grootmeester Papa | 28 | 9½ | grootmeester (279%) |
-| 29 | Grootmeester Cato | 29 | 9½ | grootmeester (289%) |
+| 28 | Grootmeester Cato | 28 | 9½ | grootmeester (279%) |
+| 29 | Grootmeester Papa | 29 | 9½ | grootmeester (289%) |
 | 30 | Grootmeester Mama | 30 | 10 | de sterkste (300%) |
 
 Niveau 1 t/m 11 zijn bewust heel mild (niveau 11 is even sterk als het vroegere niveau 6).

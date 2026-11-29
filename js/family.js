@@ -222,7 +222,7 @@ const FAMILY = {
     {
       id: 'morris', name: 'Morris', level: 13,
       intro: 'Morris rekent graag even na.',
-      look: { skin: '#e0ac80', hair: '#4a2f1b', hairStyle: 'curly', shirt: '#ff7a45' },
+      look: { skin: '#e0ac80', hair: '#f2c94c', hairStyle: 'spiky', shirt: '#ff7a45' },
       say: {
         start: ['Hoi Sam! Zin in een potje?', 'Yes, schaken met Sam!'],
         think: ['Even tellen...', 'Als ik dit doe... dan...'],
@@ -270,7 +270,7 @@ const FAMILY = {
     {
       id: 'sef', name: 'Sef', level: 16,
       intro: 'Sef speelt rustig en slim.',
-      look: { skin: '#c68b5e', hair: '#5e3820', hairStyle: 'short', shirt: '#ffcf33' },
+      look: { skin: '#e0ac80', hair: '#4a2f1b', hairStyle: 'short', shirt: '#ffcf33' },
       say: {
         start: ['Hé Sam! Potje?', 'Ik heb er zin in!'],
         think: ['Rustig blijven...', 'Even denken...'],
@@ -286,7 +286,7 @@ const FAMILY = {
     {
       id: 'stephanie', name: 'Stephanie', level: 17,
       intro: 'Stephanie let goed op de koning.',
-      look: { skin: '#f9dcc4', hair: '#8a5a2b', hairStyle: 'long', shirt: '#ef476f', earrings: true, necklace: true },
+      look: { skin: '#f9dcc4', hair: '#f2c94c', hairStyle: 'long', shirt: '#ef476f', earrings: true, necklace: true },
       say: {
         start: ['Hoi Sam! Zullen we spelen?', 'Leuk, een potje met jou!'],
         think: ['Even goed kijken...', 'Hmm, wat zou jij doen?'],
@@ -318,7 +318,7 @@ const FAMILY = {
     {
       id: 'logan', name: 'Logan', level: 19,
       intro: 'Logan valt graag aan.',
-      look: { skin: '#a86b43', hair: '#5e3820', hairStyle: 'curly', shirt: '#e63946' },
+      look: { skin: '#e0ac80', hair: '#f2c94c', hairStyle: 'curly', shirt: '#e63946' },
       say: {
         start: ['Hé Sam! Ik val aan!', 'Klaar voor de strijd?'],
         think: ['Aanvallen...', 'Ik heb een plan!'],
@@ -334,7 +334,7 @@ const FAMILY = {
     {
       id: 'loua', name: 'Loua', level: 20,
       intro: 'Loua denkt goed na voor elke zet.',
-      look: { skin: '#f7d3b5', hair: '#f2c94c', hairStyle: 'ponytail', shirt: '#2ec4b6', bowColor: '#ff5d8f', freckles: true },
+      look: { skin: '#f7d3b5', hair: '#8a5a2b', hairStyle: 'ponytail', shirt: '#2ec4b6', bowColor: '#ff5d8f', freckles: true },
       say: {
         start: ['Hoi Sam! Ik heb er zin in!', 'Gaan we schaken? Leuk!'],
         think: ['Even goed nadenken...', 'Hmm, wat is de beste zet?'],
@@ -366,7 +366,7 @@ const FAMILY = {
     {
       id: 'omairene', name: 'Oma Irene', level: 22,
       intro: 'Oma Irene ziet heel veel.',
-      look: { skin: '#f9dcc4', hair: '#e4e4e4', hairStyle: 'curly', shirt: '#9b5de5', glasses: true, glassesColor: '#9b5de5', earrings: true },
+      look: { skin: '#f9dcc4', hair: '#e4e4e4', hairStyle: 'short', shirt: '#9b5de5', glasses: true, glassesColor: '#9b5de5', earrings: true },
       say: {
         start: ['Dag lieverd! Een potje met oma Irene?', 'Gezellig, schaken!'],
         think: ['Even goed kijken hoor...', 'Wat zou slim zijn?'],
@@ -382,7 +382,7 @@ const FAMILY = {
     {
       id: 'louis', name: 'Louis', level: 23,
       intro: 'Louis maakt bijna geen foutjes.',
-      look: { skin: '#f2c9a5', hair: '#8a5a2b', hairStyle: 'short', shirt: '#264653', collar: true },
+      look: { skin: '#f2c9a5', hair: '#f2c94c', hairStyle: 'short', shirt: '#264653', collar: true },
       say: {
         start: ['Hoi Sam! Laat maar zien!', 'Een stevig potje?'],
         think: ['Even rekenen...', 'Interessant...'],
@@ -398,7 +398,7 @@ const FAMILY = {
     {
       id: 'robbie', name: 'Robbie', level: 24,
       intro: 'Robbie is snel en slim.',
-      look: { skin: '#f8d8bd', hair: '#e2793a', hairStyle: 'spiky', shirt: '#118ab2', freckles: true },
+      look: { skin: '#f8d8bd', hair: '#f2c94c', hairStyle: 'pigtails', shirt: '#118ab2', freckles: true, bowColor: '#ffd34d' },
       say: {
         start: ['Hoi Sam! Ik ben snel hoor!', 'Kom op, potje!'],
         think: ['Snel denken...', 'Hmm!'],
@@ -414,7 +414,7 @@ const FAMILY = {
     {
       id: 'loek', name: 'Loek', level: 25,
       intro: 'Loek is heel sterk.',
-      look: { skin: '#f0c7a2', hair: '#c9a15a', hairStyle: 'curly', shirt: '#ff70a6', glasses: true },
+      look: { skin: '#f0c7a2', hair: '#8a5a2b', hairStyle: 'short', shirt: '#2ec4b6', collar: true },
       say: {
         start: ['Hoi Sam! Ik maak het je niet makkelijk.', 'Zin in een moeilijk potje?'],
         think: ['Hmm, lastig...', 'Even diep nadenken...'],
@@ -430,7 +430,7 @@ const FAMILY = {
     {
       id: 'vienna', name: 'Vienna', level: 26,
       intro: 'Vienna ziet bijna alles.',
-      look: { skin: '#e0ac80', hair: '#5e3820', hairStyle: 'pigtails', shirt: '#9b5de5', bowColor: '#ffd34d', earrings: true },
+      look: { skin: '#e0ac80', hair: '#f2c94c', hairStyle: 'pigtails', shirt: '#9b5de5', bowColor: '#ffd34d', earrings: true },
       say: {
         start: ['Hoi Sam! Ben je er klaar voor?', 'Leuk! Een potje!'],
         think: ['Even goed kijken...', 'Hmm, interessant...'],
@@ -461,23 +461,7 @@ const FAMILY = {
     },
     /* de grootmeesters: de moeilijkste drie */
     {
-      id: 'gmpapa', name: 'Grootmeester Papa', level: 28,
-      intro: 'Papa is nu een echte grootmeester!',
-      look: { skin: '#f0c7a2', hair: '#e2793a', hairStyle: 'short', shirt: '#264653', glasses: true, glassesColor: '#222222', collar: true },
-      say: {
-        start: ['Grootmeester Papa is er! Kom maar op, kampioen!', 'Durf jij het tegen een grootmeester?'],
-        think: ['Een grootmeester denkt diep na...', 'Hmm, even rekenen...'],
-        lostPiece: ['Wat?! Goed gezien, kampioen!', 'Die had zelfs een grootmeester gemist!'],
-        tookPiece: ['Die pak ik, maatje.', 'Pas op je stukken!'],
-        gaveCheck: ['Schaak! Wat ga je doen?'],
-        gotCheck: ['Schaak? Tegen een grootmeester! Sterk!'],
-        win: ['Ik won! Maar jij komt dichtbij.'],
-        lose: ['Jij wint van een grootmeester! Ongelooflijk!'],
-        draw: ['Gelijkspel tegen een grootmeester! Super knap.'],
-      },
-    },
-    {
-      id: 'gmcato', name: 'Grootmeester Cato', level: 29,
+      id: 'gmcato', name: 'Grootmeester Cato', level: 28,
       intro: 'Cato is nu een echte grootmeester!',
       look: { skin: '#f7d3b5', hair: '#f2c94c', hairStyle: 'pigtails', shirt: '#264653', freckles: true, bowColor: '#ffd34d', glasses: true, glassesColor: '#222222', collar: true },
       say: {
@@ -490,6 +474,22 @@ const FAMILY = {
         win: ['Ik won! Goed geprobeerd, Sam!'],
         lose: ['Jij wint van een grootmeester! Wauw!'],
         draw: ['Gelijkspel tegen een grootmeester!'],
+      },
+    },
+    {
+      id: 'gmpapa', name: 'Grootmeester Papa', level: 29,
+      intro: 'Papa is nu een echte grootmeester!',
+      look: { skin: '#f0c7a2', hair: '#e2793a', hairStyle: 'short', shirt: '#264653', glasses: true, glassesColor: '#222222', collar: true },
+      say: {
+        start: ['Grootmeester Papa is er! Kom maar op, kampioen!', 'Durf jij het tegen een grootmeester?'],
+        think: ['Een grootmeester denkt diep na...', 'Hmm, even rekenen...'],
+        lostPiece: ['Wat?! Goed gezien, kampioen!', 'Die had zelfs een grootmeester gemist!'],
+        tookPiece: ['Die pak ik, maatje.', 'Pas op je stukken!'],
+        gaveCheck: ['Schaak! Wat ga je doen?'],
+        gotCheck: ['Schaak? Tegen een grootmeester! Sterk!'],
+        win: ['Ik won! Maar jij komt dichtbij.'],
+        lose: ['Jij wint van een grootmeester! Ongelooflijk!'],
+        draw: ['Gelijkspel tegen een grootmeester! Super knap.'],
       },
     },
     {
