@@ -1,6 +1,6 @@
 /* =========================================================
    Sammie Schaakt! - de computer-tegenstander
-   Niveau 1 = heel makkelijk ... niveau 6 = best sterk.
+   Niveau 1 = heel makkelijk ... niveau 30 = grootmeester.
    ========================================================= */
 const AI = (() => {
   const VAL = { P: 100, N: 300, B: 320, R: 500, Q: 900, K: 0 };
@@ -85,7 +85,7 @@ const AI = (() => {
     return best;
   }
 
-  /* Niveaus 1 (heel makkelijk) t/m 11 (het sterkst).
+  /* Niveaus 1 (heel makkelijk) t/m 30 (grootmeester).
      Bewust heel mild: Sam is 7. Niveau 11 is even sterk als het oude niveau 6.
      Te makkelijk? Verlaag 'random' en 'noise' (of zet findMate eerder aan).
      random = kans op een gokzet, noise = 'slordigheid', findMate = ziet schaakmat in één zet */
@@ -101,6 +101,30 @@ const AI = (() => {
     9: { name: 'Moeilijk', random: 0.55, depth: 1, noise: 115, findMate: true },
     10: { name: 'Heel moeilijk', random: 0.51, depth: 1, noise: 100, findMate: true },
     11: { name: 'Meester', random: 0.47, depth: 1, noise: 90, findMate: true },
+    /* Niveau 12 t/m 30 (november 2026). Vanaf hier rekent de computer ruilen uit (quiesce),
+       dus geeft hij geen stuk meer weg dat meteen terug te slaan is.
+       Afgesteld met een meting op 1000 stellingen (gemiddeld verlies per zet t.o.v. de beste zet):
+       moeilijkheid = 100% op niveau 11 en loopt gelijkmatig op tot 300% op niveau 30,
+       dus niveau 30 maakt 3x zo weinig fouten als niveau 11. */
+    12: { name: 'Meester+', random: 0.58, depth: 1, noise: 104, findMate: true, quiesce: true },
+    13: { name: 'Sterk', random: 0.51, depth: 1, noise: 96, findMate: true, quiesce: true },
+    14: { name: 'Sterk+', random: 0.45, depth: 1, noise: 90, findMate: true, quiesce: true },
+    15: { name: 'Heel sterk', random: 0.4, depth: 1, noise: 84, findMate: true, quiesce: true },
+    16: { name: 'Heel sterk+', random: 0.36, depth: 1, noise: 80, findMate: true, quiesce: true },
+    17: { name: 'Kampioen', random: 0.32, depth: 1, noise: 75, findMate: true, quiesce: true },
+    18: { name: 'Kampioen+', random: 0.29, depth: 1, noise: 72, findMate: true, quiesce: true },
+    19: { name: 'Clubspeler', random: 0.26, depth: 1, noise: 69, findMate: true, quiesce: true },
+    20: { name: 'Clubspeler+', random: 0.24, depth: 1, noise: 66, findMate: true, quiesce: true },
+    21: { name: 'Clubkampioen', random: 0.22, depth: 1, noise: 64, findMate: true, quiesce: true },
+    22: { name: 'Clubkampioen+', random: 0.19, depth: 1, noise: 61, findMate: true, quiesce: true },
+    23: { name: 'Expert', random: 0.18, depth: 1, noise: 60, findMate: true, quiesce: true },
+    24: { name: 'Expert+', random: 0.16, depth: 1, noise: 58, findMate: true, quiesce: true },
+    25: { name: 'Topspeler', random: 0.14, depth: 1, noise: 55, findMate: true, quiesce: true },
+    26: { name: 'Topspeler+', random: 0.13, depth: 1, noise: 54, findMate: true, quiesce: true },
+    27: { name: 'Bijna grootmeester', random: 0.12, depth: 1, noise: 53, findMate: true, quiesce: true },
+    28: { name: 'Grootmeester', random: 0.1, depth: 1, noise: 51, findMate: true, quiesce: true },
+    29: { name: 'Grootmeester+', random: 0.09, depth: 1, noise: 50, findMate: true, quiesce: true },
+    30: { name: 'Supergrootmeester', random: 0.08, depth: 1, noise: 49, findMate: true, quiesce: true },
   };
 
   function isMate(next) {

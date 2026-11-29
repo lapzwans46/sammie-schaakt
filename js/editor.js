@@ -41,11 +41,18 @@ const LEVEL_TEXT = {
   8: 'let goed op',
   9: 'let heel goed op',
   10: 'maakt weinig foutjes',
-  11: 'de sterkste',
+  11: 'meester (100%)',
+  12: 'geeft geen stukken meer weg (111%)',
+  13: 'rekent ruilen uit (121%)',
+  14: 'nog sterker (132%)', 15: 'nog sterker (142%)', 16: 'nog sterker (153%)', 17: 'nog sterker (163%)', 18: 'nog sterker (174%)', 19: 'nog sterker (184%)', 20: 'nog sterker (195%)',
+  21: 'nog sterker (205%)', 22: 'nog sterker (216%)', 23: 'nog sterker (226%)', 24: 'nog sterker (237%)', 25: 'nog sterker (247%)', 26: 'nog sterker (258%)', 27: 'nog sterker (268%)',
+  28: 'grootmeester (279%)',
+  29: 'grootmeester (289%)',
+  30: 'de sterkste (300%)',
 };
 
 /* Alleen gewone tekens in namen, zodat er niks geks op het scherm komt */
-const cleanName = (t) => (t || '').replace(/[<>"'&`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+const cleanName = (t) => (t || '').replace(/[<>"'&`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
 
 function AvatarEditor(opts) {
   const p = JSON.parse(JSON.stringify(opts.person));
@@ -64,7 +71,7 @@ function AvatarEditor(opts) {
       <div class="editor-preview card">
         <div class="ed-avatar" id="edAvatar"></div>
         <div class="ed-moods" id="edMoods"></div>
-        ${opts.canRename ? `<label class="ed-name">Naam <input class="text-input" id="edName" maxlength="16" value="${p.name}" placeholder="${opts.placeholder || ''}" autocomplete="off"></label>` : `<div class="ed-title">${p.name}</div>`}
+        ${opts.canRename ? `<label class="ed-name">Naam <input class="text-input" id="edName" maxlength="20" value="${p.name}" placeholder="${opts.placeholder || ''}" autocomplete="off"></label>` : `<div class="ed-title">${p.name}</div>`}
         <div class="ed-buttons">
           <button class="btn green" id="edSave">Opslaan ✓</button>
           ${opts.onReset ? '<button class="btn grey" id="edReset">Standaard terugzetten</button>' : ''}

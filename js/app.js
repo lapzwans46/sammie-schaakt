@@ -111,7 +111,26 @@ const LEVEL_INTRO = {
   8: 'ziet bijna alles. Laat niks los staan!',
   9: 'is heel sterk. Gebruik alles wat je geleerd hebt!',
   10: 'is een echte schaakkampioen. Kun jij winnen?',
-  11: 'is de allersterkste. De laatste uitdaging!',
+  11: 'is heel sterk. Kun jij winnen?',
+  12: 'laat geen stukken zomaar slaan. Kijk goed!',
+  13: 'rekent ruilen goed uit. Denk goed na!',
+  14: 'speelt al heel goed. Pas op!',
+  15: 'ziet het als je een stuk laat staan.',
+  16: 'speelt rustig en slim. Een echte uitdaging!',
+  17: 'is een kampioen. Kun jij winnen?',
+  18: 'maakt weinig foutjes. Let goed op!',
+  19: 'speelt zoals op de schaakclub.',
+  20: 'is heel sterk. Gebruik alles wat je weet!',
+  21: 'is een clubkampioen. Zet je beste beentje voor!',
+  22: 'ziet heel veel. Laat niks los staan!',
+  23: 'maakt bijna geen foutjes.',
+  24: 'is een expert. Denk heel goed na!',
+  25: 'is een topspeler. Kun jij winnen?',
+  26: 'ziet bijna alles. Heel lastig!',
+  27: 'is bijna een grootmeester!',
+  28: 'is een echte grootmeester!',
+  29: 'is een echte grootmeester. Bijna de sterkste!',
+  30: 'is de allersterkste. De laatste uitdaging!',
 };
 const genericSay = () => ({
   start: ['Hoi Sam! Zin in een potje?', 'Kom maar op, Sam!'],
@@ -1464,13 +1483,24 @@ function Prizes() {
    ========================================================= */
 /* Iedereen is meteen te kiezen. De eerste die nog niet verslagen is, krijgt een 'Nu!'-label. */
 const nextOpp = () => FAMILY.opponents.findIndex((o) => !Store.data.wins[o.id]);
-/* Sterren met halve sterren: niveau 1 = ½ ster, niveau 11 = 5 sterren */
-const levelStars = (level) => Math.min(5, Math.max(0.5, Math.round((level * 10) / 11) / 2));
+/* Sterren met halve sterren: niveau 1 = ½ ster ... niveau 30 = 10 sterren (in twee rijtjes van 5) */
+const MAX_STARS = 10;
+const levelStars = (level) => Math.min(MAX_STARS, Math.max(0.5, Math.round((level * 2 * MAX_STARS) / 30) / 2));
 const oppStars = (o) => levelStars(o.level);
+/* Eén ster als plaatje: bij een halve ster is de linkerhelft geel en de rechterhelft wit, met een gouden rand */
+const STAR_PTS = '12,1 15.06,7.79 22.46,8.6 16.95,13.61 18.47,20.9 12,17.2 5.53,20.9 7.05,13.61 1.54,8.6 8.94,7.79';
+const STAR_LEFT = '12,1 12,17.2 5.53,20.9 7.05,13.61 1.54,8.6 8.94,7.79';
+function starSvg(kind) {
+  return `<svg class="st ${kind}" viewBox="0 0 24 22" aria-hidden="true">`
+    + `<polygon class="st-bg" points="${STAR_PTS}"/>`
+    + (kind === 'half' ? `<polygon class="st-fill" points="${STAR_LEFT}"/><line class="st-mid" x1="12" y1="1.5" x2="12" y2="17"/>` : '')
+    + `<polygon class="st-line" points="${STAR_PTS}"/></svg>`;
+}
 function starsHtml(n) {
-  const full = Math.floor(n), half = n - full >= 0.5;
-  return '<span class="st full">★</span>'.repeat(full) + (half ? '<span class="st half">★</span>' : '')
-    + '<span class="st empty">★</span>'.repeat(5 - full - (half ? 1 : 0));
+  const kinds = [];
+  for (let i = 0; i < MAX_STARS; i++) kinds.push(n >= i + 1 ? 'full' : n >= i + 0.5 ? 'half' : 'empty');
+  const row = (a) => `<span class="star-row">${a.map(starSvg).join('')}</span>`;
+  return row(kinds.slice(0, 5)) + row(kinds.slice(5));
 }
 
 function ChooseOpponent() {

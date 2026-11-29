@@ -45,18 +45,39 @@ Een groen "Probeer mij!"-label wijst de eerstvolgende tegenstander aan die hij n
 | # | Wie | Niveau | Sterren | Hoe speelt die? |
 |---|---|---|---|---|
 | 1 | Opa | 1 | ½ | speelt bijna altijd zomaar wat |
-| 2 | Oma | 2 | 1 | speelt heel vaak zomaar wat |
-| 3 | Pietje | 3 | 1½ | speelt vaak zomaar wat |
-| 4 | Cato | 4 | 2 | pakt soms een stuk |
-| 5 | Lout | 5 | 2½ | pakt vaker een stuk |
-| 6 | Sophie | 6 | 2½ | let een beetje op |
-| 7 | Rick | 7 | 3 | ziet soms schaakmat |
-| 8 | Simone | 8 | 3½ | let goed op |
-| 9 | Paul | 9 | 4 | let heel goed op |
-| 10 | Mama | 10 | 4½ | maakt weinig foutjes |
-| 11 | Papa | 11 | 5 | de sterkste |
+| 2 | Oma | 2 | ½ | speelt heel vaak zomaar wat |
+| 3 | Pietje | 3 | 1 | speelt vaak zomaar wat |
+| 4 | Cato | 4 | 1½ | pakt soms een stuk |
+| 5 | Lout | 5 | 1½ | pakt vaker een stuk |
+| 6 | Sophie | 6 | 2 | let een beetje op |
+| 7 | Rick | 7 | 2½ | ziet soms schaakmat |
+| 8 | Simone | 8 | 2½ | let goed op |
+| 9 | Paul | 9 | 3 | let heel goed op |
+| 10 | Mama | 10 | 3½ | maakt weinig foutjes |
+| 11 | Papa | 11 | 3½ | meester (100%) |
+| 12 | Opa Rob | 12 | 4 | geeft geen stukken meer weg (111%) |
+| 13 | Morris | 13 | 4½ | rekent ruilen uit (121%) |
+| 14 | Opa Geer | 14 | 4½ | 132% |
+| 15 | Hugo | 15 | 5 | 142% |
+| 16 | Sef | 16 | 5½ | 153% |
+| 17 | Stephanie | 17 | 5½ | 163% |
+| 18 | Tom | 18 | 6 | 174% |
+| 19 | Logan | 19 | 6½ | 184% |
+| 20 | Loua | 20 | 6½ | 195% |
+| 21 | Superoma | 21 | 7 | 205% |
+| 22 | Oma Irene | 22 | 7½ | 216% |
+| 23 | Louis | 23 | 7½ | 226% |
+| 24 | Robbie | 24 | 8 | 237% |
+| 25 | Loek | 25 | 8½ | 247% |
+| 26 | Vienna | 26 | 8½ | 258% |
+| 27 | Oma Hilde | 27 | 9 | 268% |
+| 28 | Grootmeester Papa | 28 | 9½ | grootmeester (279%) |
+| 29 | Grootmeester Cato | 29 | 9½ | grootmeester (289%) |
+| 30 | Grootmeester Mama | 30 | 10 | de sterkste (300%) |
 
-De ladder is bewust heel mild: het sterkste niveau (11) is even sterk als het vroegere niveau 6.
+Niveau 1 t/m 11 zijn bewust heel mild (niveau 11 is even sterk als het vroegere niveau 6).
+Niveau 12 t/m 30 (november 2026) worden gelijkmatig moeilijker: niveau 11 = 100%, niveau 30 = 300%,
+gemeten als "niveau 30 maakt 3x zo weinig fouten als niveau 11". Sterren lopen tot 10 (twee rijtjes van 5).
 Te makkelijk geworden? Dan kan alles strenger worden afgesteld in `js/ai.js` (bij `LEVELS`).
 Tijdens het spelen: 💡 Tip, ↩️ Terug (zet terugnemen), 🔄 Opnieuw, en de **pas-op-hulp**
 die waarschuwt als Sam zomaar een stuk weggeeft ("Weet je het zeker?").
@@ -137,7 +158,7 @@ Wisselen: tik op het poppetje op het startscherm. Een nieuwe speler toevoegen ka
 
 Dat gaat **in de app**: ⚙️ > Tegenstanders.
 - **Aanpassen**: tik op iemand en kies het kapsel, de haar-, huid- en shirtkleur, extra's
-  (bril, baard, sproetjes, strikje...), de naam en het **niveau** (1 t/m 11).
+  (bril, baard, sproetjes, strikje...), de naam en het **niveau** (1 t/m 30).
 - **Nieuwe tegenstander**: tik op "+ Nieuwe tegenstander", maak het poppetje, geef een naam
   en kies hoe goed die speelt. Weghalen kan ook weer.
 - De ladder staat altijd op volgorde van niveau. Een nieuwe tegenstander komt dus vanzelf op de goede plek.
@@ -166,7 +187,7 @@ en zet de nieuwe bestanden online. De iPad haalt de nieuwe versie op als de app 
 index.html        startpagina
 css/style.css     vormgeving
 js/chess.js       schaakregels (getest met de standaard 'perft'-tellingen)
-js/ai.js          computer-tegenstander (niveaus 1-11) en tactiek-hulp
+js/ai.js          computer-tegenstander (niveaus 1-30) en tactiek-hulp
 js/family.js      speler, Pim en de familie  <- hier familie toevoegen
 js/lessons.js     alle lessen en werelden    <- hier lessen aanpassen/toevoegen
 js/puzzles.js     extra puzzels
