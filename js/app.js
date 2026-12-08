@@ -227,6 +227,8 @@ function go(screen, ...args) {
   Sound.hush();
   if ($('#soundPanel')) $('#soundPanel').remove();
   app.innerHTML = '';
+  // En passant telt pas mee als Sam die les gehaald heeft (zie EP_LESSON)
+  Chess.RULES.enPassant = !!Store.data.lessons[EP_LESSON];
   screen(...args);
   soundButton();
   window.scrollTo(0, 0);
@@ -347,6 +349,10 @@ function getBadges() {
     { id: 'w4', icon: '🔭', title: 'Vooruitdenker', desc: 'Maak wereld 4 af', test: () => worldDone(4) },
     { id: 'w5', icon: '🚀', title: 'Superdenker', desc: 'Maak wereld 5 af', test: () => worldDone(5) },
     { id: 'w6', icon: '🦊', title: 'Slimme vos', desc: 'Maak wereld 6 af', test: () => worldDone(6) },
+    { id: 'w7', icon: '🏋️', title: 'Oefenkampioen', desc: 'Maak wereld 7 af', test: () => worldDone(7) },
+    { id: 'w8', icon: '🔍', title: 'Speurneus', desc: 'Maak wereld 8 af', test: () => worldDone(8) },
+    { id: 'w9', icon: '🪄', title: 'Trucjesmaker', desc: 'Maak wereld 9 af', test: () => worldDone(9) },
+    { id: 'w10', icon: '👑', title: 'Schaakkoning', desc: 'Maak wereld 10 af', test: () => worldDone(10) },
     { id: 'win1', icon: '🏆', title: 'Eerste winst', desc: 'Win je eerste potje', test: () => totalWins() >= 1 },
     { id: 'win10', icon: '🥇', title: 'Tien keer gewonnen', desc: 'Win 10 potjes', test: () => totalWins() >= 10 },
     { id: 'puz10', icon: '🧩', title: 'Puzzelaar', desc: 'Los 10 puzzels op', test: () => Store.data.puzzles >= 10 },
@@ -564,6 +570,11 @@ const GOALS = {
     wrong: () => 'Zet de koning twee stapjes naar de toren!',
   },
   escape: { ok: () => true, wrong: () => 'Probeer nog eens!' },
+  /* en passant: sla de pion die net twee stapjes zette */
+  ep: {
+    ok: (s, m) => m.flag === 'ep',
+    wrong: () => 'Bijna! Sla de pion schuin. Ga naar het vakje waar hij overheen sprong.',
+  },
   hanging: {
     ok: (s, m) => !!m.captured && !Chess.isAttacked(s.board, m.to, 'b'),
     wrong: (s, m) => (m.captured ? 'Oei! Dat stuk wordt beschermd. Zoek een ander!' : 'Je moet een stuk pakken!'),
@@ -1093,6 +1104,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitB
 
 function LessonPlayer(li) {
   const lesson = LESSONS[li];
+  if (usesEP(lesson)) Chess.RULES.enPassant = true; // in deze les gaat het er juist over
   let si = 0;
   app.innerHTML = teacherLayout(`Les ${li + 1}: ${lesson.title}`, '<div class="progress"><div class="progress-fill" id="prog"></div></div>');
   $('#back').onclick = () => go(LessonMap);

@@ -19,7 +19,7 @@ const Chess = (() => {
 
   const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
-  /* Regels die aan of uit kunnen. En passant staat uit: te ingewikkeld voor nu. */
+  /* Regels die aan of uit kunnen. En passant gaat pas aan als Sam die les gehaald heeft (zie go() in app.js). */
   const RULES = { enPassant: false };
 
   function fromFEN(fen) {

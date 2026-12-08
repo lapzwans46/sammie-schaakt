@@ -80,6 +80,7 @@ const SKILL_INFO = {
   escape: ['Koning redden', 'Drie manieren om schaak op te lossen: weglopen, ertussen zetten of slaan.'],
   mate: ['Schaakmat geven', 'Kijk bij mat-puzzels eerst: waar kan de koning nog heen?'],
   castle: ['Rokeren', 'Koning twee stapjes naar de toren, toren springt eroverheen.'],
+  ep: ['En passant', 'Zet een pion twee stapjes naast een pion van de ander. Die mag hem meteen schuin slaan, op het vakje ertussen.'],
   hanging: ['Losse stukken zien', 'Vraag bij elk stuk van de ander: "Wie beschermt dit stuk?"'],
   safe: ['Eigen stukken redden', 'Vraag voor elke zet: "Kan de ander iets van mij pakken?"'],
   fork: ['Vork maken', 'Zoek samen vakjes waar het paard twee stukken tegelijk raakt.'],

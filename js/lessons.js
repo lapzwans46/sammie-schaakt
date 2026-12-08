@@ -23,6 +23,7 @@
             goal: 'check'     geef schaak
                   'mate'      geef schaakmat
                   'castle'    rokeer
+                  'ep'        sla en passant
                   'escape'    red je koning
                   'hanging'   pak een los (onbeschermd) stuk
                   'safe'      zorg dat geen enkel stuk van jou zomaar te pakken is
@@ -42,7 +43,16 @@ const WORLDS = [
   { nr: 4, title: 'Twee zetten vooruit', color: '#14b8a6' },
   { nr: 5, title: 'Drie zetten vooruit', color: '#ef476f' },
   { nr: 6, title: 'Nog slimmer', color: '#e76f51' },
+  { nr: 7, title: 'Oefenen maar!', color: '#06a77d' },
+  { nr: 8, title: 'Goed kijken', color: '#d6409f' },
+  { nr: 9, title: 'Rare regels', color: '#3d5a80' },
+  { nr: 10, title: 'Vooruit denken', color: '#c77d14' },
 ];
+
+/* De les waarin Sam 'en passant' leert. Pas als die les klaar is, telt die regel mee in de potjes.
+   In elke les met een en-passant-opdracht (goal 'ep') staat de regel altijd aan. */
+const EP_LESSON = 'enpassant';
+const usesEP = (lesson) => lesson.id === EP_LESSON || lesson.steps.some((st) => st.goal === 'ep');
 
 const LESSON_START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
@@ -566,6 +576,266 @@ const LESSONS = [
       { type: 'goal', goal: 'plan', win: 'promo', text: 'De laatste race. Ren, pion, ren!',
         fen: '8/8/8/6P1/3p4/5K2/PP6/5k2 w - - 0 1', line: ['g5-g6', 'f1-e1', 'g6-g7', 'e1-d2', 'g7-g8'], say: ['Goed! Verder!', 'Nu promoveert hij! Kies maar wat hij wordt.'] },
       { type: 'talk', text: 'Wauw! Jij bent nu echt slim. Ga maar eens kijken of je de familie verslaat!', pieces: { c4: 'wK', d4: 'wQ', e4: 'wN' } },
+    ],
+  },
+  /* ---------------- WERELD 7: OEFENEN MAAR! ----------------
+     Herhaling van wereld 1 en 2, met andere stukken en nieuwe stellingen. */
+  {
+    world: 7, id: 'sterren2', title: 'Sterrenjacht', icon: 'wQ',
+    steps: [
+      { type: 'talk', text: 'Welkom in wereld 7! Hier ga je oefenen. Weet je nog hoe alle stukken lopen?', pieces: { d4: 'wN', e4: 'wQ' } },
+      { type: 'stars', text: 'Pak de sterren met de toren!', pieces: { h1: 'wR', h6: 'wP' }, stars: ['h4', 'b4', 'b8'] },
+      { type: 'stars', text: 'Pak de sterren met de loper!', pieces: { f1: 'wB', d3: 'wP' }, stars: ['h3', 'e6', 'c8'] },
+      { type: 'stars', text: 'Spring met het paard van ster naar ster!', pieces: { g1: 'wN' }, stars: ['f3', 'g5', 'e6', 'd8'] },
+      { type: 'stars', text: 'De koningin! Pas op voor de pionnen.', pieces: { d1: 'wQ', d4: 'wP', f3: 'wP' }, stars: ['a4', 'd7', 'h5'] },
+      { type: 'stars', text: 'Stapje voor stapje met de koning!', pieces: { e1: 'wK' }, stars: ['d3', 'f4'] },
+      { type: 'stars', text: 'Twee stukken! Pak de sterren met de toren én de loper.', pieces: { a1: 'wR', c1: 'wB' }, stars: ['a7', 'g5'] },
+      { type: 'quiz', text: 'Welk stuk kan over andere stukken heen springen?', options: [{ label: 'Toren', piece: 'wR', why: 'De toren kan niet springen. Hij gaat recht.' }, { label: 'Paard', piece: 'wN', ok: true }, { label: 'Loper', piece: 'wB', why: 'De loper kan niet springen. Hij gaat schuin.' }] },
+    ],
+  },
+  {
+    world: 7, id: 'slaan2', title: 'Hap hap!', icon: 'bN',
+    steps: [
+      { type: 'talk', text: 'Tijd om te slaan! Zwart doet niks terug.', pieces: { d4: 'wN', e6: 'bP' }, showMoves: 'd4' },
+      { type: 'capture', text: 'Ook de koning kan slaan. Eén stapje!', pieces: { d4: 'wK', c5: 'bP', d6: 'bN' } },
+      { type: 'capture', text: 'De pion slaat schuin. Sla alles!', pieces: { b2: 'wP', c3: 'bP', d4: 'bN', e5: 'bB' } },
+      { type: 'capture', text: 'Spring en sla met het paard!', pieces: { b1: 'wN', d2: 'bP', f3: 'bB', h4: 'bR', g6: 'bQ' } },
+      { type: 'capture', text: 'De koningin heeft honger. Sla alles!', pieces: { a1: 'wQ', a8: 'bR', h8: 'bB', h1: 'bN', d4: 'bP' } },
+      { type: 'capture', text: 'De toren en de loper helpen samen. Sla alles!', pieces: { a1: 'wR', c1: 'wB', a6: 'bN', f4: 'bP', g6: 'bR' } },
+      { type: 'quiz', text: 'Mag je je eigen stuk slaan?', options: [{ label: 'Ja', why: 'Nee hoor! Je slaat alleen stukken van de ander.' }, { label: 'Nee', ok: true }] },
+    ],
+  },
+  {
+    world: 7, id: 'schaak3', title: 'Schaak en redden', icon: 'bK',
+    steps: [
+      { type: 'talk', text: 'Weet je nog? SCHAAK betekent: de koning wordt aangevallen.', fen: '4k3/8/8/8/8/8/8/K3R3 b - - 0 1', mark: ['e8'] },
+      { type: 'goal', goal: 'check', text: 'Geef schaak met je paard!', fen: '4k3/8/8/8/2N5/8/8/7K w - - 0 1' },
+      { type: 'goal', goal: 'check', text: 'Geef schaak met je koningin!', fen: '7k/6pp/8/8/8/8/8/2Q3K1 w - - 0 1' },
+      { type: 'goal', goal: 'check', text: 'Een pion kan ook schaak geven!', fen: '8/8/4k3/8/3P4/8/PP6/7K w - - 0 1' },
+      { type: 'goal', goal: 'check', text: 'Geef schaak met je loper!', fen: '6k1/5pp1/8/8/8/3B4/1P6/K7 w - - 0 1' },
+      { type: 'talk', text: 'Staat jouw koning schaak? Red hem! Weglopen, iets ertussen zetten of slaan.', pieces: { d4: 'wK' } },
+      { type: 'goal', goal: 'escape', text: 'Schaak! Loop weg met je koning.', fen: '6k1/8/8/8/8/7P/5PP1/4r1K1 w - - 0 1' },
+      { type: 'goal', goal: 'escape', text: 'Schaak! Zet de loper ertussen.', fen: '7k/8/8/8/2B5/8/6PP/r6K w - - 0 1' },
+      { type: 'goal', goal: 'escape', text: 'Schaak! Sla de toren met je paard.', fen: '6k1/8/8/8/8/8/5NPP/3r3K w - - 0 1' },
+      { type: 'quiz', text: 'Je koning staat schaak. Wat doe je?', options: [{ label: 'Hem redden!', piece: 'wK', ok: true }, { label: 'Niks', why: 'Oei! De koning moet je altijd meteen redden.' }] },
+    ],
+  },
+  {
+    world: 7, id: 'rokeren2', title: 'Rokeren oefenen', icon: 'wK',
+    steps: [
+      { type: 'talk', text: 'Weet je nog? Bij rokeren zet de koning twee stapjes naar de toren.', fen: '4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1', demo: ['e1-g1'], markAfter: ['f1', 'g1'] },
+      { type: 'goal', goal: 'castle', text: 'Zet je koning veilig. Rokeer!', fen: 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5' },
+      { type: 'goal', goal: 'castle', text: 'Rokeer naar de lange kant!', fen: '4k3/pp3ppp/8/8/8/8/PPP2PPP/R3KBNR w KQ - 0 1' },
+      { type: 'quiz', text: 'Mag wit hier rokeren?', fen: '4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1', options: [{ label: 'Ja', ok: true }, { label: 'Nee', why: 'Kijk goed. Staat er iets tussen? Staat de koning schaak?' }], explain: 'Niks ertussen en geen schaak. Rokeren maar!' },
+      { type: 'quiz', text: 'En hier? Mag wit rokeren?', fen: '4k3/8/b7/8/8/8/5PPP/4K2R w K - 0 1', options: [{ label: 'Ja', why: 'Kijk naar de zwarte loper. Waar kijkt hij naar?' }, { label: 'Nee', ok: true }], explain: 'De loper kijkt naar f1. Daar mag de koning niet overheen.' },
+      { type: 'quiz', text: 'De koning heeft al een keer gezet. Mag hij nog rokeren?', pieces: { e1: 'wK', h1: 'wR' }, options: [{ label: 'Ja', why: 'Heeft de koning al gezet? Dan mag het nooit meer.' }, { label: 'Nee', ok: true }], explain: 'Rokeren mag maar één keer, en alleen als de koning nog niet gezet heeft.' },
+      { type: 'goal', goal: 'castle', text: 'Rokeer! Aan welke kant mag het?', fen: '4k1r1/8/8/8/8/8/PPP4P/R3K2R w KQ - 0 1' },
+    ],
+  },
+  {
+    world: 7, id: 'toets7', title: 'Toets: oefenen', icon: 'wQ',
+    steps: [
+      { type: 'talk', text: 'Laat zien wat je nog weet! Succes, Sam!', pieces: { d4: 'wN', e4: 'wQ' } },
+      { type: 'stars', text: 'Opdracht 1: pak de sterren met het paard!', pieces: { b1: 'wN' }, stars: ['d2', 'f3', 'h4'] },
+      { type: 'capture', text: 'Opdracht 2: sla alles met de loper!', pieces: { f1: 'wB', c4: 'bP', a6: 'bN', b7: 'bR' } },
+      { type: 'goal', goal: 'check', text: 'Opdracht 3: geef schaak met de toren!', fen: '4k3/4p3/8/8/8/8/8/R5K1 w - - 0 1' },
+      { type: 'goal', goal: 'escape', text: 'Opdracht 4: schaak! Zet iets ertussen.', fen: '6k1/8/8/8/8/N7/PP6/K2r4 w - - 0 1' },
+      { type: 'goal', goal: 'castle', text: 'Opdracht 5: rokeer!', fen: 'rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 4' },
+      { type: 'goal', goal: 'mate', text: 'Laatste! Geef schaakmat met je koningin.', fen: '6k1/5ppp/8/8/8/8/5PPP/Q5K1 w - - 0 1' },
+      { type: 'talk', text: 'Super! Jij kent alle stukken en regels nog heel goed!', pieces: { c4: 'wK', d4: 'wQ', e4: 'wN' } },
+    ],
+  },
+  /* ---------------- WERELD 8: GOED KIJKEN ----------------
+     Zoals wereld 3 (één goede zet), met andere stukken. */
+  {
+    world: 8, id: 'los2', title: 'Gratis stukken', icon: 'bB',
+    steps: [
+      { type: 'talk', text: 'Welkom in wereld 8! Hier leer je nog beter kijken.', pieces: { d4: 'wN' } },
+      { type: 'talk', text: 'Weet je nog? Een LOS stuk wordt door niemand beschermd. Dat pak je gratis!', fen: '4k3/8/8/8/1b6/8/8/1R2K3 w - - 0 1', mark: ['b4'] },
+      { type: 'goal', goal: 'hanging', text: 'Pak het losse stuk met je koningin!', fen: '6k1/5ppp/8/1p6/p5n1/8/5PPP/3Q2K1 w - - 0 1' },
+      { type: 'goal', goal: 'hanging', text: 'Welk stuk is gratis? Pak het met je loper!', fen: '7k/6pp/8/6n1/1p6/r7/5PPP/2B3K1 w - - 0 1' },
+      { type: 'goal', goal: 'hanging', text: 'Een pion kan ook gratis pakken!', fen: '6k1/5ppp/2p5/3b1n2/4P3/8/PP4PP/6K1 w - - 0 1' },
+      { type: 'talk', text: 'Ook de koning mag pakken. Maar alleen als het stuk niet beschermd wordt!', pieces: { d4: 'wK' }, showMoves: 'd4' },
+      { type: 'goal', goal: 'hanging', text: 'Pak het losse stuk met je koning!', fen: '6k1/8/8/8/2p5/3pKb2/P6P/8 w - - 0 1' },
+      { type: 'quiz', text: 'Waarom pak je een beschermd stuk liever niet?', options: [{ label: 'Dan pakt zwart terug', piece: 'bP', ok: true }, { label: 'Dan wordt Pim boos', piece: 'wN', why: 'Pim wordt nooit boos! Wat doet zwart dan?' }] },
+    ],
+  },
+  {
+    world: 8, id: 'redden2', title: 'Pas op je stukken!', icon: 'wB',
+    steps: [
+      { type: 'talk', text: 'Wordt jouw stuk aangevallen? Red het! Weglopen, een helper erbij, of de aanvaller pakken.', pieces: { d4: 'wB', e5: 'bP' }, mark: ['d4', 'e5'] },
+      { type: 'goal', goal: 'safe', text: 'Een pion valt twee stukken aan! Red ze allebei met één zet.', fen: '6k1/5ppp/8/8/4p3/3N1B2/5PPP/6K1 w - - 0 1' },
+      { type: 'goal', goal: 'safe', text: 'De toren valt je koningin aan! Red haar.', fen: '2k5/8/8/1p4B1/8/1n3PP1/8/1K1Q3r w - - 0 1' },
+      { type: 'goal', goal: 'safe', text: 'Je toren én je paard worden aangevallen. Red ze allebei!', fen: '2k5/1Rb5/4p3/8/1p6/2N5/1P3PP1/7K w - - 0 1' },
+      { type: 'goal', goal: 'safe', text: 'Zwart valt je paard én je toren aan. Eén zet redt ze allebei!', fen: '7k/7p/8/8/3b4/5p1P/2P1N2P/1K4R1 w - - 0 1' },
+      { type: 'quiz', text: 'Hoe kun je een aangevallen stuk redden?', options: [{ label: 'Weglopen of de aanvaller pakken', piece: 'wR', ok: true }, { label: 'Niks doen', piece: 'bP', why: 'Dan pakt zwart jouw stuk!' }] },
+    ],
+  },
+  {
+    world: 8, id: 'vork3', title: 'Vorken met elk stuk', icon: 'wN',
+    steps: [
+      { type: 'talk', text: 'Weet je nog, de VORK? Je valt twee stukken tegelijk aan.', fen: 'r3k3/2N5/8/8/8/8/8/4K3 b - - 0 1', showMoves: 'c7' },
+      { type: 'goal', goal: 'fork', text: 'Val de koning én de koningin aan met je paard!', fen: '4k3/8/q7/3N4/8/8/5PPP/6K1 w - - 0 1' },
+      { type: 'goal', goal: 'fork', text: 'Nu met de koningin. Val de koning én de toren aan!', fen: 'r5k1/6pp/8/8/8/8/6PP/3Q3K w - - 0 1' },
+      { type: 'goal', goal: 'fork', text: 'De toren kan ook een vork maken!', fen: '8/n5k1/8/8/8/8/5PPP/1R4K1 w - - 0 1' },
+      { type: 'goal', goal: 'fork', text: 'Met een pion! Val twee stukken aan.', fen: '6k1/6pp/3b1n2/8/3PP3/8/6PP/6K1 w - - 0 1' },
+      { type: 'talk', text: 'Zelfs de koning kan een vork maken!', pieces: { d4: 'wK' }, showMoves: 'd4' },
+      { type: 'goal', goal: 'fork', text: 'Val met je koning twee stukken aan!', fen: '6k1/8/8/2r1n3/8/4K3/P6P/8 w - - 0 1' },
+    ],
+  },
+  {
+    world: 8, id: 'mat1b', title: 'Schaakmat met elk stuk', icon: 'bK',
+    steps: [
+      { type: 'talk', text: 'Schaakmat geven kan met elk stuk. Kijk maar!', pieces: { c4: 'wQ', e4: 'wN' } },
+      { type: 'goal', goal: 'mate', text: 'Geef schaakmat met je koningin!', fen: '6k1/8/6K1/8/8/8/8/1Q6 w - - 0 1' },
+      { type: 'talk', text: 'De zwarte koning zit vast tussen zijn eigen stukken. Het paard springt erover!', fen: '6rk/6pp/8/6N1/8/8/5PPP/6K1 w - - 0 1', mark: ['h8', 'g8', 'g7', 'h7'] },
+      { type: 'goal', goal: 'mate', text: 'Geef schaakmat met je paard!', fen: '6rk/6pp/8/6N1/8/8/5PPP/6K1 w - - 0 1' },
+      { type: 'goal', goal: 'mate', text: 'Een pion kan ook schaakmat geven! Je koning helpt.', fen: '7k/5K1p/6P1/8/8/8/P7/8 w - - 0 1' },
+      { type: 'goal', goal: 'mate', text: 'De koningin en de loper werken samen. Geef schaakmat!', fen: '5rk1/5pp1/8/7Q/8/3B4/5PPP/6K1 w - - 0 1' },
+      { type: 'goal', goal: 'mate', text: 'Geef schaakmat met je toren!', fen: '2k5/8/2K5/8/8/8/8/7R w - - 0 1' },
+    ],
+  },
+  {
+    world: 8, id: 'toets8', title: 'Toets: goed kijken', icon: 'wN',
+    steps: [
+      { type: 'talk', text: 'Laat zien hoe goed jij kijkt! Neem rustig de tijd.', pieces: { d4: 'wN', e4: 'wQ' } },
+      { type: 'goal', goal: 'hanging', text: 'Opdracht 1: pak het losse stuk met je toren!', fen: '6k1/1p3ppp/n7/8/8/8/1PK5/R6b w - - 0 1' },
+      { type: 'goal', goal: 'fork', text: 'Opdracht 2: maak een vork met je paard!', fen: '2r3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1' },
+      { type: 'goal', goal: 'mate', text: 'Opdracht 3: geef schaakmat. Het paard helpt!', fen: '4r2k/6pp/8/6N1/8/3Q4/5PPP/6K1 w - - 0 1' },
+      { type: 'goal', goal: 'safe', text: 'Opdracht 4: je loper wordt aangevallen. Red hem!', fen: '6k1/5p2/8/5p2/8/5r1B/PN1P4/1K6 w - - 0 1' },
+      { type: 'talk', text: 'Wauw! Jij kijkt heel goed. Jij bent een echte speurneus!', pieces: { c4: 'wK', d4: 'wQ', e4: 'wN' } },
+    ],
+  },
+  /* ---------------- WERELD 9: RARE REGELS ---------------- */
+  {
+    world: 9, id: EP_LESSON, title: 'En passant', icon: 'wP',
+    steps: [
+      { type: 'talk', text: 'Nu leer je een rare regel. Hij heet EN PASSANT. Dat is Frans!', pieces: { e5: 'wP', d7: 'bP' } },
+      { type: 'talk', text: 'Kijk. De zwarte pion zet twee stapjes. Hij loopt langs jouw pion.', fen: '4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1', demo: ['d7-d5'], markAfter: ['d6'] },
+      { type: 'talk', text: 'Jouw pion mag hem toch slaan! Schuin, naar het vakje waar hij overheen sprong.', fen: '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', demo: ['e5-d6'], markAfter: ['d6'] },
+      { type: 'talk', text: 'De zwarte pion is weg. Jouw pion staat nu op d6.', fen: '4k3/8/3P4/8/8/8/8/4K3 b - - 0 1', mark: ['d6'] },
+      { type: 'talk', text: 'Let op: het mag alleen METEEN. Wacht je een zet? Dan mag het niet meer.', fen: '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', mark: ['d5', 'd6'] },
+      { type: 'goal', goal: 'ep', text: 'Nu jij! Sla de pion en passant.', fen: '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1' },
+      { type: 'goal', goal: 'ep', text: 'Nog een keer! Zwart zette net twee stapjes met zijn pion.', fen: '6k1/5ppp/8/1pP5/8/8/5PPP/6K1 w - b6 0 1' },
+      { type: 'quiz', text: 'De zwarte pion zette maar één stapje. Mag je hem en passant slaan?', pieces: { e5: 'wP', d5: 'bP' }, options: [{ label: 'Ja', why: 'Alleen als hij net TWEE stapjes zette!' }, { label: 'Nee', ok: true }], explain: 'Klopt! Alleen een pion die net twee stapjes zette.' },
+      { type: 'talk', text: 'Vanaf nu mag en passant ook in je potjes. Ook de ander mag het. Let goed op!', pieces: { d4: 'wN', e5: 'wP' } },
+    ],
+  },
+  {
+    world: 9, id: 'pat2', title: 'Pas op: pat!', icon: 'bK',
+    steps: [
+      { type: 'talk', text: 'Weet je nog? Zwart staat niet schaak, maar kan niks zetten. Dat heet PAT. Niemand wint!', fen: '7k/8/6Q1/8/8/8/8/K7 b - - 0 1', mark: ['h8'] },
+      { type: 'quiz', text: 'Zwart is aan zet. Is dit pat of schaakmat?', fen: 'k7/1Q6/1K6/8/8/8/8/8 b - - 0 1', options: [{ label: 'Pat', why: 'Kijk goed. Staat de koning schaak?' }, { label: 'Schaakmat', ok: true }], explain: 'De koning staat schaak en kan nergens heen. Schaakmat!' },
+      { type: 'quiz', text: 'En dit? Zwart is aan zet.', fen: '7k/5K2/6Q1/8/8/8/8/8 b - - 0 1', options: [{ label: 'Pat', ok: true }, { label: 'Schaakmat', why: 'Staat de koning schaak? Kijk goed!' }], explain: 'Geen schaak, maar de koning kan nergens heen. Pat!' },
+      { type: 'talk', text: 'Heeft zwart bijna niks meer? Kijk dan goed: kan hij nog iets zetten?', pieces: { d4: 'wQ', e4: 'wK' } },
+      { type: 'goal', goal: 'mate', text: 'Geef schaakmat. Pas op: geen pat!', fen: '7k/8/5K2/8/8/8/8/6Q1 w - - 0 1' },
+      { type: 'goal', goal: 'mate', text: 'Weer opletten! Geef schaakmat met de toren.', fen: '7k/8/6K1/8/8/8/8/R7 w - - 0 1' },
+      { type: 'quiz', text: 'Zwart staat niet schaak, maar kan niks zetten. Wat is dat?', options: [{ label: 'Pat', ok: true }, { label: 'Schaakmat', why: 'Bij schaakmat staat de koning schaak.' }] },
+    ],
+  },
+  {
+    world: 9, id: 'promo2', title: 'Promoveren', icon: 'wP',
+    steps: [
+      { type: 'talk', text: 'Weet je nog? Komt jouw pion aan de overkant, dan mag hij veranderen.', pieces: { b7: 'wP' }, demo: ['b7-b8'], markAfter: ['b8'] },
+      { type: 'goal', goal: 'mate', text: 'Promoveer en geef meteen schaakmat!', fen: '6k1/1P3ppp/8/8/8/8/5PPP/6K1 w - - 0 1' },
+      { type: 'goal', goal: 'hanging', text: 'Pak de toren met je pion. Dan promoveert hij ook!', fen: '3r4/4P3/k7/8/8/8/5PPP/6K1 w - - 0 1' },
+      { type: 'goal', goal: 'plan', win: 'promo', text: 'Ren, pion, ren! Breng hem in twee zetten naar de overkant.',
+        fen: '6k1/8/3P4/4p3/8/4P3/1K6/8 w - - 0 1', line: ['d6-d7', 'g8-f8', 'd7-d8'], say: ['Nog één stapje. Promoveer!'] },
+      { type: 'goal', goal: 'plan', win: 'promo', text: 'Eerst pakken, dan promoveren!',
+        fen: '8/p2k4/1P6/8/8/3K4/2P5/8 w - - 0 1', line: ['b6-a7', 'd7-c8', 'a7-a8'], say: ['De koning is te laat. Promoveer!'] },
+      { type: 'goal', goal: 'plan', win: 'promo', text: 'Een race! Wie is er het eerst?',
+        fen: '8/8/2P5/2K5/6P1/6p1/8/1k6 w - - 0 1', line: ['c6-c7', 'g3-g2', 'c7-c8'], say: ['Zwart rent ook! Snel, promoveer!'] },
+      { type: 'quiz', text: 'Wat kies je bijna altijd als je promoveert?', options: [{ label: 'Koningin', piece: 'wQ', ok: true }, { label: 'Pion', piece: 'wP', why: 'Een pion blijft geen pion. Kies het sterkste stuk!' }] },
+    ],
+  },
+  {
+    world: 9, id: 'dreiging2', title: 'Wat wil zwart nu?', icon: 'bQ',
+    steps: [
+      { type: 'talk', text: 'Weet je nog? Kijk altijd eerst: wat wil zwart doen?', pieces: { d4: 'wN', e5: 'bQ' } },
+      { type: 'talk', text: 'Kijk! De zwarte toren wil naar e1. Dan staat jouw koning schaakmat.', fen: '4r1k1/2b2ppp/8/8/8/N7/1r4PP/7K w - - 0 1', mark: ['e8', 'e1'] },
+      { type: 'goal', goal: 'stopmate', text: 'Stop het! Er is maar één goede zet.', fen: '4r1k1/2b2ppp/8/8/8/N7/1r4PP/7K w - - 0 1' },
+      { type: 'goal', goal: 'stopmate', text: 'Nu wil de koningin naar g2. Het paard helpt haar. Stop het!', fen: '6k1/5ppp/8/3q4/5n2/8/PPP2PP1/7K w - - 0 1' },
+      { type: 'quiz', text: 'Wat vraag je jezelf af voor elke zet?', options: [{ label: 'Wat wil de ander?', ok: true }, { label: 'Hoe laat is het?', why: 'Haha! Nee, kijk naar het bord. Wat wil zwart?' }] },
+    ],
+  },
+  {
+    world: 9, id: 'toets9', title: 'Toets: rare regels', icon: 'wP',
+    steps: [
+      { type: 'talk', text: 'Weet jij alle rare regels nog? Laat maar zien!', pieces: { d4: 'wN', e5: 'wP' } },
+      { type: 'goal', goal: 'ep', text: 'Opdracht 1: zwart zette net twee stapjes. Sla en passant!', fen: '4k3/8/8/4Pp2/8/8/8/4K3 w - f6 0 1' },
+      { type: 'goal', goal: 'mate', text: 'Opdracht 2: geef schaakmat. Geen pat!', fen: '7k/8/6K1/8/8/8/5Q2/8 w - - 0 1' },
+      { type: 'goal', goal: 'castle', text: 'Opdracht 3: rokeer!', fen: 'r3k2r/ppp2ppp/2nqbn2/3pp3/3PP3/2NQ1N2/PPP2PPP/R1B1K2R w KQkq - 0 8' },
+      { type: 'talk', text: 'Super! Jij kent nu echt alle regels van het schaken!', pieces: { c4: 'wK', d4: 'wQ', e4: 'wP' } },
+    ],
+  },
+  /* ---------------- WERELD 10: VOORUIT DENKEN ----------------
+     Zoals wereld 4: twee zetten achter elkaar, met nieuwe stukken en trucs. */
+  {
+    world: 10, id: 'spies2', title: 'Schaak, en wat staat erachter?', icon: 'wQ',
+    steps: [
+      { type: 'talk', text: 'Welkom in wereld 10! Hier denk je weer twee zetten vooruit.', pieces: { d4: 'wN', e4: 'wQ' } },
+      { type: 'talk', text: 'Weet je nog? Je geeft schaak. De koning moet weg. Dan pak je wat erachter staat!', fen: '4q3/8/8/4k3/8/8/8/R5K1 w - - 0 1',
+        demo: ['a1-e1', 'e5-d6', 'e1-e8'], demoWin: 'Q', markAfter: ['e8'],
+        demoSay: ['Schaak met de toren!', 'De koning loopt weg.', 'Hap! De toren pakt de koningin.'] },
+      { type: 'goal', goal: 'plan', win: 'Q', text: 'Nu met je koningin. Geef schaak op de bovenste rij!',
+        fen: 'q1k5/1p6/8/8/3Q4/P6K/8/8 w - - 0 1', line: ['d4-h8', 'c8-c7', 'h8-a8'], say: ['De koning loopt weg. Pak nu de koningin!'] },
+      { type: 'goal', goal: 'plan', win: 'Q', text: 'Geef schaak op de schuine lijn. Wat staat erachter?',
+        fen: '7q/p5k1/6P1/8/8/8/1K2Q3/8 w - - 0 1', line: ['e2-e5', 'g7-g6', 'e5-h8'], say: ['De koning pakt je pion. Pak nu de koningin!'] },
+      { type: 'goal', goal: 'plan', win: 'Q', text: 'Nog een keer! Schaak, en dan pakken.',
+        fen: 'q3k3/8/8/5K2/8/8/PQ6/8 w - - 0 1', line: ['b2-h8', 'e8-d7', 'h8-a8'], say: ['De koning loopt weg. Pak nu de koningin!'] },
+    ],
+  },
+  {
+    world: 10, id: 'vork4', title: 'Paardensprong-vork', icon: 'wN',
+    steps: [
+      { type: 'talk', text: 'Het paard maakt de beste vorken. Schaak, en nog iets aanvallen!', pieces: { d4: 'wN' }, showMoves: 'd4' },
+      { type: 'goal', goal: 'plan', win: 'R', text: 'Spring met schaak. Pak dan de toren!',
+        fen: 'r3k3/p7/4N3/8/6P1/8/1K6/8 w - - 0 1', line: ['e6-c7', 'e8-d8', 'c7-a8'], say: ['De koning loopt weg. Pak nu de toren!'] },
+      { type: 'goal', goal: 'plan', win: 'R', text: 'Waar springt het paard heen? Schaak, en de toren aanvallen!',
+        fen: '8/1k3r2/4N3/2K1P1p1/8/8/8/8 w - - 0 1', line: ['e6-d8', 'b7-a8', 'd8-f7'], say: ['De koning loopt weg. Pak nu de toren!'] },
+      { type: 'goal', goal: 'plan', win: 'R', text: 'Nog een vork met het paard!',
+        fen: '5k2/1pr5/8/6N1/5K2/1P6/8/8 w - - 0 1', line: ['g5-e6', 'f8-e8', 'e6-c7'], say: ['Goed zo! Pak nu de toren!'] },
+      { type: 'goal', goal: 'plan', win: 'R', text: 'De laatste vork. Kijk goed waar de toren staat!',
+        fen: '8/1k2p3/4r3/P6K/N7/8/8/8 w - - 0 1', line: ['a4-c5', 'b7-a8', 'c5-e6'], say: ['Goed zo! Pak nu de toren!'] },
+    ],
+  },
+  {
+    world: 10, id: 'promotruc', title: 'Promoveren met schaak', icon: 'wP',
+    steps: [
+      { type: 'talk', text: 'Een supertruc! Je pion promoveert en geeft meteen schaak. Daarna pak je nog iets!', pieces: { d7: 'wP', d8: 'wQ' } },
+      { type: 'goal', goal: 'plan', win: 'R', text: 'Promoveer met schaak. Pak dan de toren!',
+        fen: '6kr/1P6/2N5/p7/8/8/3K4/8 w - - 0 1', line: ['b7-b8', 'g8-f7', 'b8-h8'], say: ['De koning loopt weg. Pak nu de toren!'] },
+      { type: 'goal', goal: 'plan', win: 'R', text: 'Weer promoveren met schaak. Wat kun je daarna pakken?',
+        fen: '3k4/P7/N7/8/1pK5/5r2/8/8 w - - 0 1', line: ['a7-a8', 'd8-d7', 'a8-f3'], say: ['De koning loopt weg. Pak nu de toren!'] },
+      { type: 'goal', goal: 'plan', win: 'R', text: 'Nog een keer! Schaak, en dan pakken.',
+        fen: '5kr1/1Pp5/8/8/1K6/8/8/N7 w - - 0 1', line: ['b7-b8', 'f8-e7', 'b8-g8'], say: ['De koning loopt weg. Pak nu de toren!'] },
+    ],
+  },
+  {
+    world: 10, id: 'mat2b', title: 'Mat in twee, nieuwe trucs', icon: 'bK',
+    steps: [
+      { type: 'talk', text: 'Schaakmat in twee zetten. Eerst een slimme zet, dan schaakmat!', pieces: { c4: 'wQ', e4: 'wR' } },
+      { type: 'goal', goal: 'plan', win: 'mate', text: 'Duw de koning in de hoek. Geef dan schaakmat!',
+        fen: '1k6/8/1Kp1p3/8/8/2P5/1Q6/8 w - - 0 1', line: ['b2-h2', 'b8-a8', 'h2-h8'], say: ['De koning zit in de hoek. Geef nu schaakmat!'] },
+      { type: 'goal', goal: 'plan', win: 'mate', text: 'Je koningin en je pion helpen elkaar. Schaakmat in twee!',
+        fen: '7k/P7/5p2/8/8/4p3/1K1Q4/8 w - - 0 1', line: ['d2-d7', 'h8-g8', 'a7-a8'], say: ['Promoveer nu. Schaakmat!'] },
+      { type: 'goal', goal: 'plan', win: 'mate', text: 'Zet eerst je koning goed. Geef dan schaakmat met de toren!',
+        fen: '7k/8/3P4/6K1/3p4/5p2/8/4R3 w - - 0 1', line: ['g5-g6', 'h8-g8', 'e1-e8'], say: ['Goed! Nu de toren. Schaakmat!'] },
+      { type: 'goal', goal: 'plan', win: 'mate', text: 'De toren houdt een rij dicht. Dan promoveert de pion!',
+        fen: '6k1/P7/8/pR6/8/4p3/8/2K5 w - - 0 1', line: ['b5-b7', 'g8-f8', 'a7-a8'], say: ['Promoveer nu. Schaakmat!'] },
+    ],
+  },
+  {
+    world: 10, id: 'toets10', title: 'De grote eindtoets', icon: 'wK',
+    steps: [
+      { type: 'talk', text: 'De allerlaatste toets! Elke opdracht heeft twee zetten. Neem rustig de tijd.', pieces: { c4: 'wK', d4: 'wQ', e4: 'wN' } },
+      { type: 'goal', goal: 'plan', win: 'R', text: 'Opdracht 1: pak de toren met je paard!',
+        fen: '2k5/3r4/p2P4/7K/2N5/8/8/8 w - - 0 1', line: ['c4-b6', 'c8-b8', 'b6-d7'], say: ['Goed! En nu?'] },
+      { type: 'goal', goal: 'plan', win: 'R', text: 'Opdracht 2: promoveer en pak de toren!',
+        fen: '6k1/1P6/8/3p4/5r2/8/KN6/8 w - - 0 1', line: ['b7-b8', 'g8-f7', 'b8-f4'], say: ['Goed! En nu?'] },
+      { type: 'goal', goal: 'plan', win: 'mate', text: 'Opdracht 3: geef schaakmat in twee zetten!',
+        fen: '5k2/p6P/8/3K4/2Q2p2/8/8/8 w - - 0 1', line: ['c4-c7', 'f8-e8', 'h7-h8'], say: ['Goed! En nu?'] },
+      { type: 'talk', text: 'WAUW! Jij hebt alle lessen gehaald. Jij bent een echte schaakkoning!', pieces: { c4: 'wK', d4: 'wQ', e4: 'wN' } },
     ],
   },
 ];

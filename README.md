@@ -15,7 +15,7 @@ Tip: druk op **F11** voor volledig scherm.
 
 ## Wat zit erin
 
-**32 lessen in 6 werelden.** Alles is meteen open; een groen "Nu!"-label wijst de volgende les aan:
+**52 lessen in 10 werelden.** Alles is meteen open; een groen "Nu!"-label wijst de volgende les aan:
 
 | Wereld | Lessen |
 |---|---|
@@ -25,6 +25,14 @@ Tip: druk op **F11** voor volledig scherm.
 | 4. Twee zetten vooruit | schaak en pak!, vork en dan pakken, mat in twee (het trappetje), toets |
 | 5. Drie zetten vooruit | het grote trappetje, koningsjacht, slim pakken in drie, toets |
 | 6. Nog slimmer | koning en toren (mat geven met alleen koning + toren), wat wil zwart? (dreiging stoppen), de penning, aftrekschaak, pion naar de overkant (regel van het vierkant) |
+| 7. Oefenen maar! | sterrenjacht, hap hap! (slaan), schaak en redden, rokeren oefenen, toets (herhaling van wereld 1 en 2 met andere stukken) |
+| 8. Goed kijken | gratis stukken, pas op je stukken, vorken met elk stuk (ook koning en pion), schaakmat met elk stuk (ook stikmat met het paard), toets |
+| 9. Rare regels | en passant, pas op: pat!, promoveren, wat wil zwart nu?, toets |
+| 10. Vooruit denken | schaak en wat staat erachter?, paardensprong-vork, promoveren met schaak, mat in twee met nieuwe trucs, de grote eindtoets |
+
+**En passant** staat in de potjes pas aan als Sam de les *En passant* (wereld 9) gehaald heeft. Daarvoor kan hij er
+in een potje niet door verrast worden. In lessen met een en-passant-opdracht staat de regel altijd aan.
+De puzzelcontrole kijkt alle opdrachten na zonder én met en passant.
 
 **Vooruit denken (wereld 4 en 5):** Sam doet een zet, zwart zet vanzelf terug, en dan is Sam weer aan de beurt.
 Pim telt mee ("Zet 1 van 3") en vertelt na elke zet van zwart wat er nu moet. Elke les begint met een filmpje
@@ -37,7 +45,7 @@ die zorgt ervoor dat er geen tweede manier is om mat te geven.
 Bijna elke reeks begint met schaak: dan MOET zwart eerst zijn koning redden, en dat maakt vooruit denken te doen.
 
 Opdrachtsoorten: sterren pakken, stukken slaan, quizjes en echte stellingen (schaak geven, mat geven,
-rokeren, los stuk pakken, stuk redden, vork maken). Alle teksten zijn kort en simpel: Sam kan net een beetje lezen. Vastgelopen? Met de knop 💡 Hint wijst Pim de goede zet aan.
+rokeren, en passant, los stuk pakken, stuk redden, vork maken). Alle teksten zijn kort en simpel: Sam kan net een beetje lezen. Vastgelopen? Met de knop 💡 Hint wijst Pim de goede zet aan.
 
 **Spelen: de familieladder.** Alles is meteen open: Sam mag tegen iedereen spelen.
 Een groen "Probeer mij!"-label wijst de eerstvolgende tegenstander aan die hij nog niet verslagen heeft.

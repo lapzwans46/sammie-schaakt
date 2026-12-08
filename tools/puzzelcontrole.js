@@ -7,7 +7,7 @@
      - het stuk van de oplossing heeft minstens 3 vakjes (aantikken verraadt het antwoord niet).
        Een pion is de uitzondering: die kan nu eenmaal alleen vooruit.
      Staat wit schaak, dan is een keus uit minstens 2 zetten genoeg (eerst de koning redden is schaak). */
-  const NO_CHOICE_RULE = ['to', 'castle', 'escape']; // uitleg-opdrachten
+  const NO_CHOICE_RULE = ['to', 'castle', 'escape', 'ep']; // uitleg-opdrachten
   const nDests = (s, from) => new Set(Chess.legalMoves(s, from).map((m) => m.to)).size;
   const nTotal = (s) => new Set(Chess.legalMoves(s).map(Plan.moveStr)).size;
   const choiceProblem = (s, m) => {
@@ -120,19 +120,30 @@
     return f ? { ok: true, msg: 'Te doen' } : { ok: false, msg: 'Niet te doen!' };
   }
 
+  /* En passant staat pas aan als Sam die les gehaald heeft. Alles moet dus kloppen
+     zonder én met en passant (in lessen met en passant staat hij altijd aan). */
   const rows = [];
+  for (const ep of [false, true]) {
+  const tag = ep ? ' [met en passant]' : '';
+  const before = rows.length;
   LESSONS.forEach((l, li) => l.steps.forEach((st, si) => {
+    Chess.RULES.enPassant = ep || usesEP(l);
     let r = null;
     if (st.type === 'goal' && st.goal === 'plan') r = checkPlan(st.fen, st.line, st.win, st.say);
     else if (st.type === 'goal') r = checkGoal(st);
     else if (st.type === 'talk' && st.demoWin) r = checkPlan(st.fen, st.demo, st.demoWin, null, true); // filmpje: Sam zet zelf niks
     else if (st.type === 'stars' || st.type === 'capture') r = checkFree(st);
-    if (r) rows.push({ where: `Les ${li + 1} (${l.title}), stap ${si + 1}`, kind: st.demoWin ? 'filmpje' : (st.goal === 'plan' ? `plan-${st.win}` : st.goal || st.type), text: st.text, ...r });
+    if (r) rows.push({ where: `Les ${li + 1} (${l.title}), stap ${si + 1}${tag}`, kind: st.demoWin ? 'filmpje' : (st.goal === 'plan' ? `plan-${st.win}` : st.goal || st.type), text: st.text, ...r });
   }));
+  Chess.RULES.enPassant = ep;
   PUZZLES.forEach((p, i) => rows.push({
-    where: `Puzzel ${i + 1} (niveau ${p.level || 1})`, kind: p.goal === 'plan' ? `plan-${p.win}` : p.goal, text: p.text,
+    where: `Puzzel ${i + 1} (niveau ${p.level || 1})${tag}`, kind: p.goal === 'plan' ? `plan-${p.win}` : p.goal, text: p.text,
     ...(p.goal === 'plan' ? checkPlan(p.fen, p.line, p.win, p.say) : checkGoal(p)),
   }));
+  // de tweede ronde (met en passant) laat alleen zien wat dan anders uitpakt
+  if (ep) { const extra = rows.splice(before).filter((r) => !r.ok); rows.push(...extra); }
+  }
+  Chess.RULES.enPassant = false;
 
   const fout = rows.filter((r) => !r.ok);
   const esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
