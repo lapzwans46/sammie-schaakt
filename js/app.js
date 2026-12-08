@@ -11,7 +11,7 @@ const Store = (() => {
   const PKEY = (id) => 'sammieschaak-p-' + id;
   const OLD = 'sammieschaak-v1';
   const defP = () => ({
-    lessons: {}, wins: {}, played: {}, badges: [], puzzles: 0,
+    lessons: {}, wins: {}, selfWins: {}, played: {}, badges: [], puzzles: 0, // selfWins: gewonnen zonder tips
     daily: { days: [] }, // datums waarop de puzzel van de dag gedaan is
     stats: { skills: {}, lessons: {}, games: [], warn: { shown: 0, ignored: 0, pieces: {} } },
     extra: { raceWins: 0, setups: 0 },   // spelletjes
@@ -208,6 +208,7 @@ const playerName = () => Store.profile().name || 'Sam';
 const personal = (t) => (t || '').replace(/\bSam\b/g, playerName());
 const PRAISE = ['Super!', 'Goed zo!', 'Wauw, knap!', 'Top gedaan!', 'Geweldig!', 'Jij bent een kanjer!', 'Helemaal goed!'];
 const totalWins = () => Object.values(Store.data.wins).reduce((a, b) => a + b, 0);
+const totalSelfWins = () => Object.values(Store.data.selfWins || {}).reduce((a, b) => a + b, 0);
 const lessonsDone = () => LESSONS.filter((l) => Store.data.lessons[l.id]).length;
 const qMoves = (moves) => moves.filter((m) => !m.promo || m.promo === 'Q');
 
@@ -355,6 +356,8 @@ function getBadges() {
     { id: 'w10', icon: '👑', title: 'Schaakkoning', desc: 'Maak wereld 10 af', test: () => worldDone(10) },
     { id: 'win1', icon: '🏆', title: 'Eerste winst', desc: 'Win je eerste potje', test: () => totalWins() >= 1 },
     { id: 'win10', icon: '🥇', title: 'Tien keer gewonnen', desc: 'Win 10 potjes', test: () => totalWins() >= 10 },
+    { id: 'self1', icon: '🌟', title: 'Helemaal zelf', desc: 'Win een potje zonder tips', test: () => totalSelfWins() >= 1 },
+    { id: 'self10', icon: '💫', title: 'Zelf-kampioen', desc: 'Win 10 potjes zonder tips', test: () => totalSelfWins() >= 10 },
     { id: 'puz10', icon: '🧩', title: 'Puzzelaar', desc: 'Los 10 puzzels op', test: () => Store.data.puzzles >= 10 },
     { id: 'puz50', icon: '🧠', title: 'Puzzelkoning', desc: 'Los 50 puzzels op', test: () => Store.data.puzzles >= 50 },
     { id: 'lvl2', icon: '💪', title: 'Moeilijk rondje', desc: 'Maak een puzzelrondje op Moeilijker', test: () => (Store.data.extra.rounds2 || 0) >= 1 },
@@ -443,7 +446,7 @@ function Home() {
       </button>
       <button class="big-btn teal" id="toDiplomas">
         <div class="big-icon emoji">🎓</div>
-        <div class="big-text"><b>Diploma's</b><small>${diplomaCount()} van de ${WORLDS.length + 1}</small></div>
+        <div class="big-text"><b>Diploma's</b><small>${diplomaCount()} van de ${diplomaList().length}</small></div>
       </button>
     </div>
   </div>`;
@@ -467,7 +470,7 @@ function WhoPlays() {
   app.innerHTML = `
   <div class="screen choose">
     <div class="topbar"><button class="round-btn" id="back" aria-label="Terug">←</button><div class="title">Wie speelt er?</div><div class="spacer"></div></div>
-    <div class="opp-grid">
+    <div class="opp-grid who-grid">
       ${profs.map((p) => `
         <button class="opp-card profile ${p.id === Store.global.current ? 'current' : ''}" data-id="${p.id}">
           <div class="opp-avatar">${Avatars.html(p, 'laugh')}</div>
@@ -1127,7 +1130,9 @@ function LessonPlayer(li) {
   function finish() {
     $('#prog').style.width = '100%';
     Store.data.lessons[lesson.id] = true;
-    const newDiploma = checkDiplomas().includes(lesson.world);
+    const fresh = checkDiplomas();
+    const newDiploma = fresh.includes(lesson.world);
+    const bigDiploma = fresh.includes('grootmeester') ? 'grootmeester' : fresh.includes('meester') ? 'meester' : null;
     Store.save();
     Sound.play('win');
     confetti();
@@ -1137,8 +1142,11 @@ function LessonPlayer(li) {
       <h2>Les klaar!</h2>
       <p>Je krijgt een ster! ⭐</p>
       ${newDiploma ? `<p class="world-unlock">🎓 Wereld ${lesson.world} is af! Je krijgt een diploma!</p>` : ''}
+      ${bigDiploma === 'grootmeester' ? '<p class="world-unlock">👑 Alle lessen zijn af! Je bent nu Grootmeester Schaak!</p>' : ''}
+      ${bigDiploma === 'meester' ? '<p class="world-unlock">🏅 Je krijgt ook het Meesterdiploma!</p>' : ''}
       <div class="modal-buttons">
-        ${newDiploma ? `<button class="btn orange" id="mDiploma">🎓 Bekijk je diploma</button>` : ''}
+        ${bigDiploma ? `<button class="btn orange" id="mBigDiploma">${bigDiploma === 'grootmeester' ? '👑 Bekijk je Grootmeester-diploma' : '🏅 Bekijk je Meesterdiploma'}</button>` : ''}
+        ${newDiploma ? `<button class="btn ${bigDiploma ? 'yellow' : 'orange'}" id="mDiploma">🎓 Bekijk je diploma</button>` : ''}
         ${hasNext ? '<button class="btn green" id="mNext">Volgende les ▶</button>' : '<button class="btn orange" id="mPlay">Ga spelen! ♟️</button>'}
         <button class="btn blue" id="mMap">Naar de lessen</button>
       </div>`, 'celebrate');
@@ -1146,6 +1154,7 @@ function LessonPlayer(li) {
     else $('#mPlay', m).onclick = () => go(ChooseOpponent);
     $('#mMap', m).onclick = () => go(LessonMap);
     if ($('#mDiploma', m)) $('#mDiploma', m).onclick = () => go(DiplomaView, lesson.world);
+    if ($('#mBigDiploma', m)) $('#mBigDiploma', m).onclick = () => go(DiplomaView, bigDiploma);
     awardBadges();
   }
 
@@ -1527,7 +1536,7 @@ function ChooseOpponent() {
       <div class="opp-name">${o.name}</div>
       <div class="opp-stars" aria-label="${s} sterren">${starsHtml(s)}</div>
       <div class="opp-intro">${o.intro}</div>
-      <div class="opp-wins">🏆 ${Store.data.wins[o.id] || 0}</div>
+      <div class="opp-wins">🏆 ${Store.data.wins[o.id] || 0}${(Store.data.selfWins || {})[o.id] ? ` <span class="self-wins" title="zonder tips gewonnen">🌟 ${Store.data.selfWins[o.id]}</span>` : ''}</div>
     </button>`;
   }).join('');
   app.innerHTML = `
@@ -1583,6 +1592,7 @@ function TogetherSetup() {
    EEN POTJE SPELEN
    ========================================================= */
 /* oi = plek op de ladder; of oi = -1 en human = persoon voor samen spelen */
+const MAX_TIPS = 5; // zoveel tips per potje tegen de computer
 function Game(oi, human = null) {
   const together = !!human;
   const opp = together ? human : FAMILY.opponents[oi];
@@ -1618,7 +1628,7 @@ function Game(oi, human = null) {
         </div>
         <div class="turn" id="turn"></div>
         <div class="game-buttons">
-          <button class="tool" id="hint"><span class="ti">💡</span>Tip</button>
+          <button class="tool" id="hint"><span class="ti">💡</span>Tip${together ? '' : '<b class="tip-left" id="tipLeft"></b>'}</button>
           <button class="tool" id="undo"><span class="ti">↩️</span>Terug</button>
           <button class="tool" id="restart"><span class="ti">🔄</span>Opnieuw</button>
         </div>
@@ -1689,6 +1699,11 @@ function Game(oi, human = null) {
     $('#oppCard').classList.toggle('active', !G.over && G.state.turn === 'b');
     $('#undo').disabled = !G.snaps.length || G.busy || (G.over && G.result !== 'loss');
     $('#hint').disabled = G.busy || G.over;
+    if (!together) {
+      const left = MAX_TIPS - G.hints;
+      $('#tipLeft').textContent = left;
+      $('#hint').classList.toggle('empty', left <= 0);
+    }
   }
 
   function tap(i) {
@@ -1733,7 +1748,8 @@ function Game(oi, human = null) {
         tryMove(real);
       });
     }
-    if (Store.data.settings.warn && G.state.turn === me) {
+    const isTip = G.hint && m.from === G.hint.from && m.to === G.hint.to; // Pim raadde dit zelf aan: dan niet waarschuwen
+    if (Store.data.settings.warn && G.state.turn === me && !isTip) {
       const next = Chess.makeMove(G.state, m);
       // Pat terwijl Sam voor staat: dan gooit hij zijn winst weg. Even waarschuwen.
       if (Chess.gameStatus(next) === 'stalemate' && material(next.board, 'w') > material(next.board, 'b')) return warnStalemate(m);
@@ -1910,6 +1926,12 @@ function Game(oi, human = null) {
 
   function showHint() {
     if (G.busy || G.over) return;
+    if (G.hint) return; // de tip staat er al
+    if (!together && G.hints >= MAX_TIPS) {
+      Sound.play('oops');
+      banner('Je tips zijn op. Jij kan het zelf!');
+      return;
+    }
     Sound.play('tap');
     $('#turn').textContent = 'Pim denkt even mee...';
     glater(() => {
@@ -1965,11 +1987,14 @@ function Game(oi, human = null) {
       Stats.game({ opp: opp.name, oppId: opp.id, level: opp.level, result: whiteWon ? 'win' : blackWon ? 'loss' : 'draw', moves: G.keys.length - 1, hints: G.hints, undos: G.undos, warns: G.warns });
       if (whiteWon) {
         d.wins[opp.id] = (d.wins[opp.id] || 0) + 1;
+        const self = G.hints === 0;
+        if (self) d.selfWins[opp.id] = (d.selfWins[opp.id] || 0) + 1;
         oppSay(opp.say.lose, 'happy');
         glater(() => { Sound.play('win'); confetti(140); }, 300);
         html = `<div class="trophy">🏆</div><h2>Schaakmat! Jij wint!</h2>
           <div class="modal-avatar">${Avatars.html(opp, 'laugh')}</div>
           <p class="quote">"${$('#oppSay').textContent}"</p>
+          ${self ? '<p class="self-win">🌟 Helemaal zelf gewonnen, zonder tips! Je krijgt een gouden ster!</p>' : ''}
           <p>Al ${d.wins[opp.id]} keer gewonnen van ${opp.name}!</p>
           ${firstWin && nextOpp ? `<p class="world-unlock">Probeer nu ${nextOpp.name} eens!</p>` : ''}`;
       } else if (blackWon) {

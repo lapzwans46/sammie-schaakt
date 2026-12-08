@@ -23,9 +23,9 @@ function Settings() {
       </div>
       <section class="card">
         <h3>Spelen</h3>
-        <label class="toggle"><input type="checkbox" id="sound" ${s.sound ? 'checked' : ''}> Geluidjes</label>
-        <label class="toggle"><input type="checkbox" id="voice" ${s.voice !== false ? 'checked' : ''}> Pim leest voor (tik op Pim om het nog eens te horen)${Sound.canSpeak() ? '' : ' <small>(dit apparaat heeft geen Nederlandse stem)</small>'}</label>
-        <label class="toggle"><input type="checkbox" id="warn" ${s.warn ? 'checked' : ''}> Pas-op-hulp: waarschuwen als een stuk zomaar weggegeven wordt</label>
+        <label class="toggle"><input type="checkbox" id="sound" ${s.sound ? 'checked' : ''}><span>Geluidjes</span></label>
+        <label class="toggle"><input type="checkbox" id="voice" ${s.voice !== false ? 'checked' : ''}><span>Pim leest voor (tik op Pim om het nog eens te horen)${Sound.canSpeak() ? '' : ' <small>(dit apparaat heeft geen Nederlandse stem)</small>'}</span></label>
+        <label class="toggle"><input type="checkbox" id="warn" ${s.warn ? 'checked' : ''}><span>Pas-op-hulp: waarschuwen als een stuk zomaar weggegeven wordt</span></label>
       </section>
       <section class="card">
         <h3>Reservekopie</h3>

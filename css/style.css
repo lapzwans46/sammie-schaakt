@@ -280,7 +280,8 @@ button:disabled { opacity: .45; cursor: default; }
 .sq.in-check::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255, 60, 60, .9) 0%, rgba(255, 60, 60, .55) 45%, transparent 75%); animation: glow .9s ease-in-out infinite; }
 @keyframes glow { 50% { opacity: .55; } }
 .holder { position: absolute; inset: 0; }
-.piece { position: absolute; inset: 0; padding: 5%; z-index: 2; will-change: transform; }
+/* onderaan iets meer ruimte: dan valt de letter in de hoek (a t/m h) niet over de voet van het stuk */
+.piece { position: absolute; inset: 0; padding: 3% 7% 9%; z-index: 2; will-change: transform; }
 .piece-svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .18)); }
 .dot { position: absolute; left: 35%; top: 35%; width: 30%; height: 30%; border-radius: 50%; background: rgba(58, 44, 64, .28); z-index: 1; }
 .ring { position: absolute; inset: 4%; border-radius: 50%; border: 6px solid rgba(255, 93, 108, .75); z-index: 1; }
@@ -294,8 +295,8 @@ button:disabled { opacity: .45; cursor: default; }
 .burst { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--bs) * .1); color: var(--yellow); z-index: 6; animation: burst .7s ease-out forwards; pointer-events: none; }
 @keyframes burst { to { transform: scale(2.6) translateY(-30%); opacity: 0; } }
 .coord { position: absolute; font-size: calc(var(--bs) * .03); font-weight: 900; opacity: .9; z-index: 1; line-height: 1; }
-.coord.rank { top: 3px; left: 4px; }
-.coord.file { bottom: 2px; right: 5px; }
+.coord.rank { top: 2px; left: 3px; }
+.coord.file { bottom: 1px; right: 3px; }
 .sq.light .coord { color: #5d9a4e; }
 .sq.dark .coord { color: #fff6dc; }
 
@@ -384,6 +385,17 @@ button:disabled { opacity: .45; cursor: default; }
 }
 .tool:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 #d9cde6; }
 .tool .ti { font-size: 1.9rem; }
+.tool { position: relative; }
+/* hoeveel tips er nog over zijn in dit potje */
+.tip-left {
+  position: absolute; top: -8px; right: -6px; min-width: 26px; height: 26px; padding: 0 6px;
+  border-radius: 13px; background: var(--yellow); color: var(--ink); font-size: .95rem; line-height: 26px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .15);
+}
+.tool.empty { opacity: .5; }
+.tool.empty .tip-left { background: #d9cde6; }
+.self-wins { margin-left: 6px; }
+.self-win { font-weight: 900; color: #c98a00; background: #fff6c9; border-radius: 14px; padding: 6px 10px; }
 
 /* ---------- POP-UP ---------- */
 .modal-back {
@@ -421,7 +433,9 @@ button:disabled { opacity: .45; cursor: default; }
 .card h3 { margin: 0 0 10px; font-size: 1.4rem; }
 .card label { display: block; font-weight: 800; font-size: 1.15rem; margin: 8px 0; }
 .card .text-input { max-width: 100%; text-align: left; margin-top: 6px; }
-.toggle input { width: 26px; height: 26px; vertical-align: middle; margin-right: 10px; }
+.card label.toggle { display: flex; align-items: flex-start; gap: 10px; }
+.toggle input { width: 26px; height: 26px; flex: none; margin: 0; }
+.toggle > span { padding-top: 2px; }
 .small { font-size: .95rem; color: var(--ink-soft); font-weight: 600; }
 .card ul { font-weight: 700; padding-left: 22px; }
 
@@ -1202,4 +1216,40 @@ html, body { overscroll-behavior: none; }
   .turn { font-size: 1rem; padding: 6px; }
   .tool { padding: 4px 2px; font-size: .8rem; border-radius: 14px; }
   .tool .ti { font-size: 1.2rem; }
+}
+
+/* Wie speelt er? Weinig kaartjes: netjes in het midden */
+.opp-grid.who-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 260px)); justify-content: center; }
+@media (max-width: 520px) { .opp-grid.who-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* =========================================================
+   STARTSCHERM OP TELEFOON DWARS: twee kolommen, zodat alle knoppen
+   in beeld staan zonder te scrollen. Links logo, Sam en de puzzel van de dag,
+   rechts de zes grote knoppen.
+   ========================================================= */
+@media (orientation: landscape) and (max-height: 500px) {
+  .home {
+    display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+    grid-template-areas: "logo buttons" "hero buttons" "daily buttons"; grid-template-rows: auto auto auto;
+    align-content: center; align-items: center; column-gap: 18px; row-gap: 8px;
+    padding-top: 58px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
+  }
+  .home .logo { grid-area: logo; }
+  .home .logo span { font-size: 2.1rem; }
+  .home .logo .l2 { margin-left: .8em; }
+  .home .hero { grid-area: hero; justify-content: center; }
+  .home .hero-avatar { width: 72px; }
+  .home .hero-bubble { font-size: .9rem; padding: 6px 12px; }
+  .home .daily-btn { grid-area: daily; width: 100%; padding: 4px 8px; gap: 6px; border-radius: 16px; border-width: 3px; }
+  .home .daily-cal { font-size: 1.4rem; }
+  .home .daily-text b { font-size: 1rem; }
+  .home .daily-text small { font-size: .7rem; }
+  .home .daily-streak { font-size: 1rem; padding: 2px 6px; }
+  .home .home-buttons { grid-area: buttons; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; width: 100%; }
+  .home .big-btn { flex-direction: column; justify-content: center; text-align: center; padding: 8px 4px 10px; gap: 4px; border-radius: 18px; min-width: 0; box-shadow: 0 5px 0 var(--cd), 0 8px 14px rgba(0, 0, 0, .12); }
+  .home .big-icon { width: 42px; height: 42px; border-radius: 12px; }
+  .home .big-icon.emoji { font-size: 1.6rem; }
+  .home .big-text b { font-size: 1.05rem; }
+  .home .big-text small { font-size: .7rem; }
+  .tip-left { min-width: 20px; height: 20px; line-height: 20px; font-size: .75rem; top: -6px; right: -4px; padding: 0 4px; }
 }

@@ -584,7 +584,8 @@ function diplomaList() {
   const rest = WORLDS.filter((x) => !MASTER_WORLDS.includes(x.nr));
   return basis.map(w)
     .concat([{ key: 'meester', title: 'Schaakmeester', color: '#e8a400', done: MASTER_WORLDS.every(worldDone), grand: true }])
-    .concat(rest.map(w));
+    .concat(rest.map(w))
+    .concat([{ key: 'grootmeester', title: 'Grootmeester Schaak', color: '#7b2cbf', done: LESSONS.every((l) => Store.data.lessons[l.id]), grand: true, all: true }]);
 }
 
 /* Geeft de diploma's terug die nu net verdiend zijn */
@@ -615,7 +616,7 @@ function Diplomas() {
     <p class="choose-sub">Maak een wereld af. Dan krijg je een diploma!</p>
     <div class="dip-grid">
       ${list.map((x) => {
-        const lessons = LESSONS.filter((l) => (x.grand ? MASTER_WORLDS.includes(l.world) : l.world === x.key));
+        const lessons = LESSONS.filter((l) => (x.all || (x.grand ? MASTER_WORLDS.includes(l.world) : l.world === x.key)));
         const done = lessons.filter((l) => Store.data.lessons[l.id]).length;
         return `<button class="dip-card ${x.done ? 'got' : ''}" data-k="${x.key}" style="--dc:${x.color}">
           <div class="dip-icon">${x.done ? '🎓' : '📜'}</div>
@@ -662,7 +663,9 @@ function DiplomaView(key) {
   const date = Store.data.diplomas[key] || todayStr();
   const nice = new Date(date + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
   const lessons = x.grand ? [] : LESSONS.filter((l) => l.world === key);
-  const what = x.grand
+  const what = x.all
+    ? `heeft <b>alle ${LESSONS.length} lessen</b> van alle werelden gehaald.<br>Jij bent nu een echte <b>grootmeester</b>!`
+    : x.grand
     ? 'heeft <b>alle lessen</b> van wereld 1, 2 en 3 gehaald.<br>Jij bent nu een echte <b>schaakmeester</b>!'
     : `heeft <b>wereld ${key}: ${x.world.title}</b> helemaal gehaald!`;
   const flagColors = ['#ff5d8f', '#ffd34d', '#4cc9f0', '#7bd389', '#9b5de5', '#ff8c42'];
@@ -683,7 +686,7 @@ function DiplomaView(key) {
         ${sparkles}
         <div class="dip-head">
           <div class="dip-ribbon"><span>Gefeliciteerd!</span></div>
-          <div class="dip-title">${x.grand ? 'Meesterdiploma' : 'Diploma'}</div>
+          <div class="dip-title">${x.all ? 'Grootmeester Schaak' : x.grand ? 'Meesterdiploma' : 'Diploma'}</div>
           <div class="dip-app">♞ Sammie Schaakt! ♞</div>
         </div>
         <div class="dip-main">
