@@ -1253,3 +1253,16 @@ html, body { overscroll-behavior: none; }
   .home .big-text small { font-size: .7rem; }
   .tip-left { min-width: 20px; height: 20px; line-height: 20px; font-size: .75rem; top: -6px; right: -4px; padding: 0 4px; }
 }
+
+/* =========================================================
+   SCHAAK-ARENA (3D)
+   ========================================================= */
+/* Schaak-arena: het 3D-bord staat op precies dezelfde plek als het gewone bord (.board-wrap) */
+.board-wrap.arena { padding: 0; overflow: hidden; background: #2b2233; touch-action: none; }
+.board-wrap.arena canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.arena-skip { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: #fff; font-weight: 800; font-size: 1rem; text-shadow: 0 2px 6px #000; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.arena-skip.on { opacity: .85; }
+.arena-pick { display: grid; grid-template-columns: repeat(3, 72px); gap: 10px; justify-content: center; }
+.arena-piece { width: 72px; height: 72px; padding: 8px; border-radius: 18px; background: #e8f5ff; box-shadow: 0 5px 0 #a9d3ee; }
+.arena-piece:active { transform: translateY(4px); box-shadow: none; }
+.arena-piece .piece-svg { width: 100%; height: 100%; }

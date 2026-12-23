@@ -1,7 +1,7 @@
 /* Sammie Schaakt! - offline werken
    Bewaart alle bestanden van de app op het apparaat, zodat hij zonder internet werkt.
    Na een update: verhoog VERSIE, dan haalt de iPad de nieuwe versie op. */
-const VERSIE = 'sammie-v29';
+const VERSIE = 'sammie-v30';
 const FILES = [
   './',
   './index.html',
@@ -13,6 +13,8 @@ const FILES = [
   './img/icon.svg',
   './js/ai.js',
   './js/app.js',
+  './js/arena.js',
+  './js/arena3d.js',
   './js/avatars.js',
   './js/board.js',
   './js/chess.js',
@@ -26,6 +28,7 @@ const FILES = [
   './js/pieces.js',
   './js/puzzles.js',
   './js/sound.js',
+  './js/three.bundle.js',
 ];
 
 self.addEventListener('install', (e) => {

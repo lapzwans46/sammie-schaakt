@@ -366,8 +366,9 @@ function getBadges() {
     { id: 'daily10', icon: '🌟', title: 'Dagpuzzel-ster', desc: 'Doe 10 keer de puzzel van de dag', test: () => dailyDone() >= 10 },
     { id: 'race1', icon: '🏁', title: 'Pionnenkampioen', desc: 'Win een pionnenrace', test: () => Store.data.extra.raceWins >= 1 },
     { id: 'setup', icon: '🧱', title: 'Bord-bouwer', desc: 'Zet het hele bord goed klaar', test: () => Store.data.extra.setups >= 1 },
-    { id: 'games', icon: '🎪', title: 'Spelletjesheld', desc: 'Speel alle 10 spelletjes', test: () => Object.keys(Store.data.extra.played || {}).length >= 10 },
+    { id: 'games', icon: '🎪', title: 'Spelletjesheld', desc: 'Speel alle 11 spelletjes', test: () => Object.keys(Store.data.extra.played || {}).length >= 11 },
     { id: 'mini1', icon: '♚', title: 'Mini-kampioen', desc: 'Win een potje mini-schaak', test: () => (Store.data.extra.miniWins || 0) >= 1 },
+    { id: 'arena', icon: '⚔️', title: 'Arena-kampioen', desc: 'Win een potje in de Schaak-arena', test: () => (Store.data.extra.arenaWins || 0) >= 1 },
     { id: 'samen', icon: '👫', title: 'Samen gespeeld', desc: 'Speel een potje samen met iemand', test: () => Store.data.stats.games.some((g) => g.together) },
     ...FAMILY.opponents.map((o) => ({
       id: 'beat-' + o.id, person: o, title: `${o.name} verslagen`, desc: `Win van ${o.name}`,
@@ -438,7 +439,7 @@ function Home() {
       </button>
       <button class="big-btn pink" id="toGames">
         <div class="big-icon emoji">🏁</div>
-        <div class="big-text"><b>Spelletjes</b><small>10 spelletjes met de stukken</small></div>
+        <div class="big-text"><b>Spelletjes</b><small>11 spelletjes met de stukken</small></div>
       </button>
       <button class="big-btn purple" id="toPrizes">
         <div class="big-icon emoji">🏅</div>

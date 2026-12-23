@@ -106,7 +106,7 @@ Met 🔀 komen er andere puzzels op.
 
 Een deel komt uit `js/puzzles.js`, de rest automatisch uit de lessen. Geen moeilijke termen.
 
-**Prijzenkast:** 32 prijzen: eerste les, elke wereld (ook wereld 4, 5 en 6), een rondje op Moeilijker en op Superdenker, eerste winst, 10 keer winst, puzzels, puzzel van de dag, pionnenrace, bord opzetten, samen spelen,
+**Prijzenkast:** 58 prijzen: eerste les, elke wereld (ook wereld 4, 5 en 6), een rondje op Moeilijker en op Superdenker, eerste winst, 10 keer winst, puzzels, puzzel van de dag, pionnenrace, bord opzetten, samen spelen,
 een sticker per verslagen familielid en "Kampioen van de familie".
 
 **Spelletjes:**
@@ -122,9 +122,11 @@ een sticker per verslagen familielid en "Kampioen van de familie".
 - *Mini-schaak*: een echt potje op 5x5 (a1 t/m e5) tegen Pim. Pionnen zetten één stapje, rokeren kan niet.
 - *Stukken-memory*: zoek het kaartje met het stuk bij het kaartje met hoe het loopt.
 - *Slaan-race*: in één minuut zoveel mogelijk zwarte stukken slaan, met de koningin of het paard. De tijd loopt pas na de eerste zet.
+- *Schaak-arena*: een echt potje in 3D tegen Pim. Wordt er geslagen, dan zoomt de camera in en vecht elk soort stuk op zijn eigen manier
+  (hooguit 3 seconden; tikken slaat het over). Bij schaakmat valt de koning om. Met *Arena oefenen* kies je één stuk en sla je alle zwarte stukken.
 
 Elk spelletje gebruikt dezelfde indeling als de lessen (Pim links, bord rechts, *Opnieuw* en *Hint*), en staat in de layoutcontrole.
-Records worden per speler bewaard. Prijzen: *Spelletjesheld* (alle 10 gespeeld) en *Mini-kampioen*.
+Records worden per speler bewaard. Prijzen: *Spelletjesheld* (alle 11 gespeeld), *Mini-kampioen* en *Arena-kampioen*.
 
 **Terugkijken met Pim:** na een potje (vanaf 6 zetten) laat Pim één ding zien dat goed ging, en hooguit
 twee momenten om van te leren (een los stuk, een gemiste kans of een gemist schaakmat). Met "Wat was beter?" laat hij de betere zet zien.
@@ -208,6 +210,9 @@ js/editor.js      poppetjesmaker (met niveaukiezer)
 js/parents.js     voor ouders: instellingen, overzicht, tegenstanders, spelers
 js/extras.js      kleuren, spelletjesmenu, pionnenrace, bord opzetten, terugkijken met Pim, diploma's
 js/games.js       de andere 8 spelletjes (vakjesjacht t/m slaan-race)
+js/arena.js       Schaak-arena: het spel en de geluiden
+js/arena3d.js     Schaak-arena: 3D-bord, stukken en gevechten
+js/three.bundle.js  Three.js 0.188.0 (3D-bibliotheek, MIT-licentie), alleen wat de arena nodig heeft; laadt pas bij het openen
 js/main.js        start de app
 sw.js             offline werken op de iPad
 manifest.json     app-gegevens voor het beginscherm

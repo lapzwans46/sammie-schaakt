@@ -53,6 +53,8 @@ const SC = [
   ['mini-schaak', () => go(MiniChess, 'makkelijk')],
   ['memory', () => go(PieceMemory)],
   ['slaan-race', () => go(CaptureRace, 'makkelijk')],
+  ['schaak-arena', () => go(Arena, 'makkelijk')],
+  ['arena oefenen', () => go(Arena, 'N')],
   ['potje opa', () => go(Game, 0)],
   ['samen spelen', () => go(Game, -1, FAMILY.opponents[1])],
 ];

@@ -105,6 +105,8 @@ function MiniGames() {
       ${card(P('wK') + P('bK'), 'Mini-schaak', 'Een echt potje op een klein bord. Zo ben je snel klaar!', two('mini'), `🏆 ${x.miniWins || 0} keer gewonnen`)}
       ${card('<span class="gc-emoji">🃏</span>' + P('wR'), 'Stukken-memory', 'Zoek het stuk bij het plaatje van hoe het loopt.', one('memory'), rec('memory', (v) => `🃏 Record: ${v} beurten`))}
       ${card(P('wQ') + '<span class="gc-emoji">⏱️</span>', 'Slaan-race', 'Sla in één minuut zoveel mogelijk zwarte stukken!', two('cap'), rec('race60-makkelijk', (v) => `⏱️ Record: ${v} stukken`))}
+      ${card(P('wN') + '<span class="gc-emoji">⚔️</span>' + P('bR'), 'Schaak-arena', 'Een echt potje in 3D tegen Pim. Als je slaat, wordt er gevochten!', two('arena'), `🏆 ${x.arenaWins || 0} keer gewonnen${best.arena !== undefined ? ` · 💥 Record: ${best.arena} gepakt` : ''}`)}
+      ${card('<span class="gc-emoji">💥</span>', 'Arena oefenen', 'Welk stuk mag vechten? Elk stuk doet het anders!', `<div class="arena-pick">${'PNBRQK'.split('').map((t) => `<button class="arena-piece" data-t="${t}" aria-label="${Pieces.NAMES[t]}">${P('w' + t)}</button>`).join('')}</div>`, 'Sla alle zwarte stukken')}
     </div>
   </div>`;
   $('#back').onclick = () => go(Home);
@@ -119,6 +121,8 @@ function MiniGames() {
   on('miniEasy', MiniChess, 'makkelijk'); on('miniHard', MiniChess, 'moeilijker');
   on('memory', PieceMemory);
   on('capEasy', CaptureRace, 'makkelijk'); on('capHard', CaptureRace, 'moeilijker');
+  on('arenaEasy', Arena, 'makkelijk'); on('arenaHard', Arena, 'moeilijker');
+  app.querySelectorAll('.arena-piece').forEach((b) => { b.onclick = () => { Sound.play('tap'); go(Arena, b.dataset.t); }; });
 }
 
 /* ---------- Pionnenrace ---------- */
